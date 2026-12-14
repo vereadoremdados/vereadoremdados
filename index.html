@@ -1,0 +1,1671 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vereador MG: o que os dados mostram</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: formulário fixo à esquerda (a "ficha de candidatura"), resultados à direita; empilha no celular */
+:root {
+  --bg: #f5f6f3; --surface: #ffffff; --fg: #18201d; --muted: #5d6a64; --line: #dde2dc;
+  --accent: #0e6b5c; --accent-soft: #dcefe9; --gold: #b07d12; --bad: #b3412f; --good: #1d7a4a;
+  --bar: #0e6b5c; --bar-neg: #b3412f;
+  --display: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121715; --surface: #1a211e; --fg: #e7ece9; --muted: #9aa8a1; --line: #2c3632;
+  --accent: #4fc2a8; --accent-soft: #1d3a33; --gold: #e0b24a; --bad: #ec7a66; --good: #5cc98e;
+  --bar: #4fc2a8; --bar-neg: #ec7a66; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121715; --surface: #1a211e; --fg: #e7ece9; --muted: #9aa8a1; --line: #2c3632;
+  --accent: #4fc2a8; --accent-soft: #1d3a33; --gold: #e0b24a; --bad: #ec7a66; --good: #5cc98e;
+  --bar: #4fc2a8; --bar-neg: #ec7a66; color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font-family: var(--body); line-height: 1.5; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 22px; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.sub { color: var(--muted); margin: 4px 0 0; max-width: 62ch; }
+.eyebrow { font-size: .72rem; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); font-weight: 600; }
+.aviso { margin: -6px 0 22px; padding: 12px 14px; border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line)); border-left: 4px solid var(--gold);
+  border-radius: 8px; background: color-mix(in srgb, var(--gold) 9%, var(--surface)); font-size: .86rem; line-height: 1.5; max-width: 110ch; }
+.aviso b { color: var(--gold); }
+.aviso-curto { font-size: .78rem; color: var(--muted); margin: 12px 0 0; }
+.grid { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+
+form { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: grid; gap: 14px;
+  position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
+/* computador: o formulário fica parado ao lado e rola por dentro se for mais alto que a tela */
+@media (min-width: 861px) { form { max-height: calc(100vh - 24px); overflow-y: auto; overscroll-behavior: contain; } }
+@media (max-width: 860px) { form { position: static; } }
+.row3 { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.row3 select, .row3 input { padding-inline: 7px; }
+.ver-res { display: none; text-align: center; padding: 10px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
+@media (max-width: 860px) { .ver-res { display: block; } }
+#res { scroll-margin-top: 12px; }
+label { display: grid; gap: 5px; font-size: .82rem; font-weight: 600; }
+input, select { font: inherit; font-weight: 400; font-size: .95rem; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--bg); color: var(--fg); width: 100%; box-sizing: border-box; }
+input:focus-visible, select:focus-visible, button:focus-visible, th:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hint { font-size: .76rem; color: var(--muted); font-weight: 400; }
+.hint.warn { color: var(--gold); }
+.modelchip { display: inline-block; font-size: .74rem; padding: 3px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; min-width: 0; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; min-width: 0; }
+h2 { font-family: var(--display); font-size: 1.15rem; font-weight: 700; margin: 0 0 12px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; }
+@media (max-width: 640px) { .hero { grid-template-columns: 1fr; } }
+.big { font-family: var(--display); font-weight: 800; font-size: clamp(2.8rem, 7vw, 4.2rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.munname { font-family: var(--display); font-weight: 700; font-size: 1.25rem; margin: 2px 0 10px; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; margin-top: 14px; }
+.fact b { display: block; font-variant-numeric: tabular-nums; font-size: 1.05rem; }
+.fact span { font-size: .76rem; color: var(--muted); }
+.cmp { margin-top: 12px; font-size: .92rem; }
+.vt-cond { margin: 14px 0 4px; padding: 12px 14px; border: 1px solid var(--line, #ddd); border-radius: 10px; font-size: .88rem; }
+.vt-cond p { margin: 0 0 6px; }
+.vt-cond ul { margin: 4px 0 0; padding-left: 20px; }
+.vt-cond li { margin: 2px 0; }
+.pill { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: .78rem; font-weight: 600; }
+.pill.up { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good); }
+.pill.down { background: color-mix(in srgb, var(--bad) 16%, transparent); color: var(--bad); }
+
+.effects { display: grid; gap: 9px; }
+.eff { display: grid; grid-template-columns: 120px minmax(0, 1fr) 70px; gap: 10px; align-items: center; font-size: .86rem; }
+.eff .k { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eff .k small { display: block; color: var(--fg); font-size: .8rem; white-space: normal; overflow-wrap: anywhere; line-height: 1.3; }
+.track { position: relative; height: 14px; background: var(--bg); border-radius: 3px; }
+.track::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--muted); }
+.fill { position: absolute; top: 2px; bottom: 2px; border-radius: 2px; }
+.eff .v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.eff .v small { display: block; font-weight: 400; font-size: .7rem; color: var(--muted); }
+.mgmark { position: absolute; top: -2px; bottom: -2px; width: 2px; margin-left: -1px; background: var(--fg); opacity: .55; border-radius: 1px; }
+
+.summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+@media (max-width: 640px) { .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.summary div { border-left: 3px solid var(--line); padding-left: 10px; }
+.summary b { display: block; font-family: var(--display); font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.summary span { font-size: .76rem; color: var(--muted); }
+canvas { width: 100%; height: 120px; display: block; }
+
+.tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+.tools input { max-width: 280px; }
+.tablebox { overflow: auto; max-height: 520px; border: 1px solid var(--line); border-radius: 8px;
+  /* sombras nas bordas laterais quando há colunas fora da tela */
+  background:
+    linear-gradient(to right, var(--surface) 30%, transparent) left / 28px 100% no-repeat local,
+    linear-gradient(to left, var(--surface) 30%, transparent) right / 28px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(0,0,0,.22), transparent) left / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.22), transparent) right / 12px 100% no-repeat scroll;
+  background-color: var(--surface); }
+.swipe { margin: 0 0 4px; }
+/* selo do Netlify fica fixo no canto inferior: espaço extra no fim da página no celular */
+@media (max-width: 860px) { .wrap { padding-bottom: 96px; } }
+table { width: 100%; border-collapse: collapse; font-size: .86rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { position: sticky; top: 0; background: var(--surface); font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); cursor: pointer; user-select: none; }
+td.n, th.n { text-align: right; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--accent-soft); }
+tbody tr.sel { background: var(--accent-soft); font-weight: 600; }
+.minibar { display: inline-block; height: 8px; background: var(--accent); border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+.whatif { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+@media (max-width: 700px) { .whatif { grid-template-columns: minmax(0, 1fr); } }
+.bars { display: grid; gap: 5px; margin-top: 8px; }
+.brow { display: grid; grid-template-columns: minmax(0, 1fr) 52px; gap: 8px; align-items: center; font-size: .8rem; }
+.brow .lab { position: relative; padding: 3px 6px; border-radius: 3px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; z-index: 0; }
+.brow .lab i { position: absolute; inset: 0 auto 0 0; background: var(--accent-soft); z-index: -1; border-radius: 3px; }
+.brow.cur .lab { font-weight: 700; }
+.brow.cur .lab i { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+.brow .val { text-align: right; font-variant-numeric: tabular-nums; }
+.brow.cur .val { font-weight: 700; color: var(--accent); }
+.check { display: flex; gap: 8px; align-items: center; font-weight: 400; font-size: .82rem; }
+.check input { width: auto; }
+.vt-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; align-items: start; }
+@media (max-width: 640px) { .vt-hero { grid-template-columns: 1fr; } }
+.vt-facts { margin-top: 0; }
+.vt-inputs { margin-top: 16px; }
+tr.prov td { font-weight: 600; }
+tr.mine td { font-weight: 700; color: var(--accent); }
+.topocup { margin: 8px 0 0; padding-left: 1.3em; font-size: .88rem; display: grid; gap: 3px; }
+.topocup span { color: var(--muted); }
+details { font-size: .88rem; color: var(--muted); }
+details summary { cursor: pointer; color: var(--fg); font-weight: 600; }
+details p, details li { max-width: 80ch; }
+.err { color: var(--bad); }
+@media (prefers-reduced-motion: no-preference) { .fill { transition: width .25s, left .25s; } }
+
+/* abas */
+.tabs { display: flex; gap: 6px; margin: 0 0 20px; border-bottom: 1px solid var(--line); }
+.tabs button { font: inherit; font-weight: 600; font-size: .95rem; padding: 10px 16px; border: 0; background: none; color: var(--muted);
+  border-bottom: 3px solid transparent; margin-bottom: -1px; cursor: pointer; }
+.tabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* Entenda a eleição */
+.edu-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: end; }
+@media (max-width: 640px) { .edu-top { grid-template-columns: 1fr; } }
+.lead { font-size: 1.02rem; max-width: 75ch; margin: 0 0 14px; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 760px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kpis div { border-left: 3px solid var(--accent); padding-left: 10px; }
+.kpis b { display: block; font-family: var(--display); font-size: 1.6rem; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.kpis span { font-size: .8rem; color: var(--muted); }
+.steps { list-style: none; counter-reset: passo; padding: 0; margin: 0; display: grid; gap: 16px; }
+.steps > li { counter-increment: passo; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; }
+.steps > li::before { content: counter(passo); width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--surface);
+  display: grid; place-items: center; font-family: var(--display); font-weight: 800; }
+.steps h3 { font-family: var(--display); font-size: 1rem; margin: 3px 0 4px; }
+.steps p { margin: 0 0 6px; max-width: 80ch; }
+.conta { display: inline-block; font-variant-numeric: tabular-nums; background: var(--accent-soft); color: var(--fg); padding: 2px 8px; border-radius: 5px; font-weight: 600; }
+.hist { display: grid; gap: 8px; }
+.hrow { display: grid; grid-template-columns: 170px minmax(0, 1fr) 150px; gap: 10px; align-items: center; font-size: .86rem; }
+@media (max-width: 640px) { .hrow { grid-template-columns: 1fr; gap: 3px; } }
+.hbar { display: flex; height: 18px; background: var(--bg); border-radius: 3px; overflow: hidden; }
+.hbar i { display: block; height: 100%; }
+.hbar .ne { background: color-mix(in srgb, var(--muted) 45%, transparent); }
+.hbar .el { background: var(--accent); }
+.hrow .q { color: var(--muted); font-variant-numeric: tabular-nums; }
+.legend { display: flex; gap: 16px; font-size: .8rem; color: var(--muted); margin-top: 8px; }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.mitos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 760px) { .mitos { grid-template-columns: minmax(0, 1fr); } }
+.mito { border: 1px solid var(--line); border-radius: 8px; padding: 14px; background: var(--bg); }
+.mito .m { font-weight: 700; margin: 4px 0 8px; }
+.mito .m::before { content: "“"; } .mito .m::after { content: "”"; }
+.mito p { margin: 0 0 6px; font-size: .9rem; }
+.mito ol { margin: 0 0 6px; padding-left: 1.3em; font-size: .9rem; }
+.mito table.serie { border-collapse: collapse; font-size: .82rem; margin: 4px 0 8px; width: 100%; }
+.mito table.serie th, .mito table.serie td { border-bottom: 1px solid var(--line); padding: 3px 6px; text-align: right; font-variant-numeric: tabular-nums; }
+.mito table.serie th:first-child, .mito table.serie td:first-child { text-align: left; }
+.mito table.serie th { color: var(--muted); font-weight: 600; white-space: normal; text-transform: none; letter-spacing: 0; vertical-align: bottom; }
+.mito table.serie tr.min td { font-weight: 700; }
+.mito .nota { color: var(--muted); font-size: .8rem; }
+.tag { display: inline-block; font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
+.tag.mito-t { background: color-mix(in srgb, var(--bad) 15%, transparent); color: var(--bad); }
+.tag.meia { background: color-mix(in srgb, var(--gold) 18%, transparent); color: var(--gold); }
+.tag.dado-t { background: var(--accent-soft); color: var(--accent); }
+/* renovação da Câmara: barras empilhadas */
+.rbar { display: flex; height: 22px; border-radius: 6px; overflow: hidden; margin: 6px 0 4px; background: var(--line); }
+.rbar i { display: block; height: 100%; }
+.rbar i + i { border-left: 2px solid var(--surface); }
+.rleg { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .8rem; color: var(--muted); margin-bottom: 8px; }
+.rleg span { display: inline-flex; align-items: center; gap: 5px; }
+.rleg i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+.c-R { background: var(--accent); } .c-V { background: var(--gold); } .c-E { background: color-mix(in srgb, var(--accent) 35%, var(--surface)); }
+.c-P { background: var(--bad); } .c-X { background: var(--gold); } .c-N { background: color-mix(in srgb, var(--muted) 45%, var(--surface)); }
+.cam-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 760px) { .cam-grid { grid-template-columns: minmax(0, 1fr); } }
+.cam-grid h3 { margin: 0 0 4px; font-size: 1rem; }
+.cam-big { font-size: 1.05rem; margin: 2px 0 6px; }
+.sit { display: inline-block; font-size: .78rem; font-weight: 600; padding: 1px 7px; border-radius: 99px; white-space: nowrap; }
+.sit.R { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+.sit.V, .sit.X { background: color-mix(in srgb, var(--gold) 18%, transparent); color: var(--gold); }
+.sit.E { background: var(--accent-soft); color: var(--fg); }
+.sit.P { background: color-mix(in srgb, var(--bad) 14%, transparent); color: var(--bad); }
+.sit.N { background: color-mix(in srgb, var(--muted) 18%, transparent); color: var(--muted); }
+#cam-serie td small { display: block; color: var(--muted); font-size: .74rem; }
+.perguntas { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; }
+.perguntas li { max-width: 85ch; }
+.perguntas .dado { display: block; font-size: .84rem; color: var(--muted); margin-top: 2px; }
+.glossario { display: grid; gap: 6px; }
+.glossario details { border-bottom: 1px solid var(--line); padding: 6px 0; color: var(--fg); }
+.glossario details p { color: var(--muted); margin: 6px 0 2px; }
+td.zero { color: var(--muted); }
+
+/* Perfis parecidos: taxa observada de eleição por característica */
+.pf { display: grid; gap: 10px; }
+.pf-row { display: grid; grid-template-columns: 160px minmax(0, 1fr) 100px 56px 48px; gap: 12px; align-items: center; font-size: .88rem; }
+.pf-row .k { color: var(--muted); }
+.pf-row .k small { display: block; color: var(--fg); font-size: .84rem; overflow-wrap: anywhere; line-height: 1.3; }
+.pf-row .v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.pf-row .v small { display: block; font-weight: 400; font-size: .72rem; color: var(--muted); }
+.pf-row .v.mg { font-weight: 400; color: var(--muted); }
+.pf-row.geral { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.pf-head { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+.pf-track { position: relative; height: 16px; background: var(--bg); border-radius: 3px; }
+.pf-fill { position: absolute; left: 0; top: 2px; bottom: 2px; border-radius: 2px; }
+.pf-geral { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--gold); }
+.pf-mg { position: absolute; top: 3px; bottom: 3px; width: 3px; margin-left: -1.5px; background: var(--fg); opacity: .6; border-radius: 1px; }
+.pf-leg { flex-wrap: wrap; gap: 6px 16px; }
+.pf-leg .ln { width: 3px; height: 13px; border-radius: 1px; vertical-align: -2px; }
+.pf-leg .ln-geral { background: var(--gold); }
+.pf-leg .ln-mg { background: var(--fg); opacity: .6; }
+.naove { margin-top: 14px; padding: 12px 14px; border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: 8px; font-size: .88rem; background: var(--bg); }
+/* Quem se elegeu: composição da população, das candidaturas e dos eleitos */
+.qe-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 10px; }
+.qe-seg button { font: inherit; font-size: .84rem; padding: 6px 12px; border: 0; background: var(--surface); color: var(--fg); cursor: pointer; }
+.qe-seg button + button { border-left: 1px solid var(--line); }
+.qe-seg button[aria-pressed="true"] { background: var(--accent); color: #fff; font-weight: 600; }
+.qe-destaque { margin: 0 0 10px; font-size: .92rem; }
+.qe-tab { overflow-x: auto; }
+#qe-tab { width: 100%; border-collapse: collapse; font-size: .86rem; }
+#qe-tab th, #qe-tab td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+#qe-tab thead th { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+#qe-tab tbody th { text-transform: none; letter-spacing: normal; font-size: .86rem; color: var(--fg); }
+#qe-tab .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#qe-tab td.num small { display: block; color: var(--muted); font-size: .72rem; }
+#qe-tab tr.voce td, #qe-tab tr.voce th { background: var(--accent-soft); font-weight: 600; }
+#qe-tab .qb { display: grid; gap: 2px; min-width: 90px; }
+#qe-tab .qb i { display: block; height: 5px; border-radius: 2px; }
+.qe-c1 { background: color-mix(in srgb, var(--muted) 55%, transparent); }
+.qe-c2 { background: var(--gold); }
+.qe-c3 { background: var(--accent); }
+.qe-leg { flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; }
+.qe-leg i { width: 14px; height: 6px; border-radius: 2px; }
+.sr-seg { flex-wrap: wrap; }
+.sr-graf svg { width: 100%; height: auto; display: block; }
+.sr-graf .eixo { font-size: 11px; fill: var(--muted); }
+.sr-graf .grade { stroke: var(--line); stroke-width: 1; }
+.sr-leg { flex-wrap: wrap; gap: 6px 16px; margin-top: 6px; }
+.sr-leg i { width: 14px; height: 4px; border-radius: 2px; }
+.sr-leg .sr-tr { background: repeating-linear-gradient(90deg, var(--muted) 0 4px, transparent 4px 7px); }
+.sr-num { margin-top: 10px; font-size: .86rem; }
+.sr-num summary { cursor: pointer; color: var(--accent); }
+#sr-tab { width: 100%; border-collapse: collapse; font-size: .82rem; margin-top: 6px; }
+#sr-tab th, #sr-tab td { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#sr-tab th:first-child, #sr-tab td:first-child { text-align: left; }
+#sr-tab td small { color: var(--muted); }
+#qe-tab .sm { display: none; }
+@media (max-width: 640px) {
+  #qe-tab .qb { display: none; }
+  #qe-tab .lg { display: none; }
+  #qe-tab .sm { display: inline; }
+  #qe-tab { font-size: .8rem; }
+  #qe-tab th, #qe-tab td { padding: 5px 4px; }
+  #qe-tab tbody th { font-size: .8rem; }
+  .pf-row { grid-template-columns: minmax(0, 1fr) 84px 50px 42px; gap: 8px; }
+  .pf-row .k { grid-column: 1 / -1; }
+  .pf-head > div:first-child { display: none; }
+}
+
+/* Mapa dos votos */
+.tabs { overflow-x: auto; }
+.tabs button { white-space: nowrap; }
+.mp-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: end; }
+.mp-top .mp-cand { grid-column: 1 / -1; }
+@media (max-width: 640px) { .mp-top { grid-template-columns: 1fr; } }
+.mp-ctl { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; margin-top: 14px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { font: inherit; font-size: .86rem; border: 0; background: var(--bg); color: var(--fg); padding: 7px 12px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); font-weight: 600; }
+.mp-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+@media (max-width: 960px) { .mp-grid { grid-template-columns: minmax(0, 1fr); } }
+#mp-mapa { height: 560px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); }
+@media (max-width: 640px) { #mp-mapa { height: 420px; } }
+#mp-mapa canvas { width: auto; height: auto; }   /* anula a regra global de canvas dos gráficos */
+#mp-mapa .mp-msg { display: grid; place-items: center; height: 100%; padding: 20px; text-align: center; color: var(--muted); font-size: .9rem; }
+.mp-base { filter: grayscale(1) contrast(.9) brightness(1.04); }
+:root[data-theme="dark"] .mp-base { filter: grayscale(1) invert(.92) brightness(.85) contrast(.9); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mp-base { filter: grayscale(1) invert(.92) brightness(.85) contrast(.9); } }
+.mp-leg { display: flex; align-items: center; gap: 8px; font-size: .78rem; color: var(--muted); margin: 10px 0 4px; }
+.mp-leg .rampa { flex: 1; height: 10px; border-radius: 3px; background: linear-gradient(90deg, #d9f0ea, #9fd8c9, #4fb59c, #1f8a74, #08443a); }
+.mp-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 6px; }
+.mp-kpis div { border-left: 3px solid var(--accent); padding-left: 10px; }
+.mp-kpis b { display: block; font-family: var(--display); font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.mp-kpis span { font-size: .76rem; color: var(--muted); }
+#mp-tb td { white-space: normal; }
+#mp-tb td small { display: block; color: var(--muted); font-size: .74rem; }
+.mp-tt b { display: block; }
+.mp-tt span { color: #5d6a64; }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Câmaras municipais · Minas Gerais · dados do TSE</div>
+      <h1>Eleição para vereador em MG: o que os dados mostram</h1>
+      <p class="sub">Escolha o município, o partido e o seu perfil para ver o que aconteceu ali com candidaturas parecidas nas eleições de 2016, 2020 e 2024 e simular quantos votos seriam necessários em 2028. Os números descrevem eleições passadas; não são previsão nem chance de eleição.</p>
+    </div>
+  </header>
+
+  <aside class="aviso" role="note">
+    <b>Informação, não previsão.</b> Os números vêm de eleições passadas do TSE. Eles não dizem qual é a chance de uma candidatura, não garantem resultado e não substituem orientação jurídica ou de campanha. O resultado real depende de fatores que estes dados não mostram, como dinheiro de campanha, mandato atual, base eleitoral, alianças e decisões da Justiça Eleitoral. Os autores não se responsabilizam por decisões tomadas com base nestes números.
+  </aside>
+
+  <nav class="tabs" role="tablist" aria-label="Seções do app">
+    <button type="button" role="tab" id="tb-sim" aria-controls="tab-sim" aria-selected="true">Perfil e votos</button>
+    <button type="button" role="tab" id="tb-edu" aria-controls="tab-edu" aria-selected="false">Entenda a eleição</button>
+    <button type="button" role="tab" id="tb-mapa" aria-controls="tab-mapa" aria-selected="false">Mapa dos votos</button>
+    <button type="button" role="tab" id="tb-cam" aria-controls="tab-cam" aria-selected="false">Quem volta à Câmara</button>
+  </nav>
+
+  <div id="tab-sim" role="tabpanel" aria-labelledby="tb-sim">
+  <div class="grid">
+    <form id="f" autocomplete="off">
+      <label for="mun">Município onde pretende se candidatar
+        <input id="mun" list="munlist" placeholder="Digite o município…" value="BELO HORIZONTE">
+        <datalist id="munlist"></datalist>
+      </label>
+      <label for="partido">Partido
+        <select id="partido"></select>
+        <span class="hint" id="partidohint"></span>
+        <span class="hint">Partidos de federação aparecem com o nome dela (ex.: PSOL · federação PSOL/REDE). Sem votos no município em 2024, use “Outro partido”.</span>
+      </label>
+      <label for="fed" class="check"><input id="fed" type="checkbox" checked> Contar a federação de 2024 como um só partido</label>
+      <div class="eyebrow" style="margin-top:4px">Perfil da candidatura</div>
+      <div class="row3">
+        <label for="idade">Idade
+          <input id="idade" type="number" min="18" max="95" value="42">
+        </label>
+        <label for="sexo">Sexo
+          <select id="sexo"><option>Masculino</option><option selected>Feminino</option></select>
+        </label>
+        <label for="raca">Raça/cor
+          <select id="raca"></select>
+        </label>
+      </div>
+      <label for="esc">Escolaridade <select id="esc"></select></label>
+      <label for="ocup">Profissão / ocupação (TSE)
+        <select id="ocup"></select>
+        <span class="hint" id="ocuphint"></span>
+      </label>
+      <a class="ver-res" href="#res">Ver resultado ↓</a>
+    </form>
+
+    <div class="stack">
+      <section class="panel" id="res" aria-live="polite">
+        <div class="eyebrow">O que aconteceu com perfis parecidos · eleições de 2016, 2020 e 2024</div>
+        <div class="munname" id="h-mun">—</div>
+        <p class="cmp" id="h-geral" style="margin:0 0 14px"></p>
+        <div class="pf-row pf-head" aria-hidden="true"><div>Sua característica</div><div>Quanto se elegeu</div><div class="v">No município</div><div class="v mg">Região</div><div class="v mg">MG</div></div>
+        <div class="pf" id="pf"></div>
+        <div class="legend pf-leg">
+          <span><i style="background:var(--bar)"></i>acima da taxa geral do município</span>
+          <span><i style="background:var(--bar-neg)"></i>abaixo dela</span>
+          <span><i style="background:color-mix(in srgb, var(--muted) 45%, transparent)"></i>poucos casos (menos de 30 candidaturas)</span>
+          <span><i class="ln ln-geral"></i>taxa geral do município</span>
+          <span><i class="ln ln-mg"></i>mesma característica em MG</span>
+        </div>
+        <p class="hint" style="margin-top:10px">Cada linha olha uma característica por vez: a linha do sexo inclui candidaturas de todas as idades e escolaridades. Os números descrevem o que aconteceu; não dizem o que vai acontecer com uma candidatura nem que a característica é a causa do resultado. Com poucos casos, a taxa do município oscila muito: compare com a da região e a de MG.</p>
+        <aside class="naove" role="note">
+          <b>O que estes números não mostram.</b> Fatores que pesam muito na eleição de vereador e não estão nestes dados: dinheiro de campanha; já ter mandato de vereador (aparece só em parte: entre as candidaturas de MG que declararam “vereador” como ocupação, 54% se elegeram, contra 12% do total; mas nem todo vereador que concorre declara essa ocupação); base eleitoral e redes de apoio; a campanha em si; e o apoio que o partido dá a cada candidatura.
+        </aside>
+        <div class="eyebrow" style="margin-top:18px">Eleição de 2024 no município</div>
+        <div class="facts">
+          <div class="fact"><b id="h-cad">—</b><span>cadeiras</span></div>
+          <div class="fact"><b id="h-cand">—</b><span>candidaturas com votação válida</span></div>
+          <div class="fact"><b id="h-fem">—</b><span>mulheres eleitas / candidatas</span></div>
+          <div class="fact"><b id="h-idade">—</b><span>idade mediana dos eleitos</span></div>
+        </div>
+        <div class="eyebrow" style="margin-top:18px">Ocupações mais comuns entre os eleitos do município, 2016–2024</div>
+        <ol class="topocup" id="hl-ocup"></ol>
+      </section>
+
+      <section class="panel" id="sr-panel">
+        <div class="eyebrow">Como essa taxa mudou · eleição por eleição, 1996 a 2024</div>
+        <p class="cmp" id="sr-txt" style="margin:6px 0 10px"></p>
+        <div class="qe-seg sr-seg" role="group" aria-label="Característica da evolução">
+          <button type="button" data-d="sexo" aria-pressed="true">Sexo</button>
+          <button type="button" data-d="fx" aria-pressed="false">Idade</button>
+          <button type="button" data-d="esc" aria-pressed="false">Escolaridade</button>
+          <button type="button" data-d="ocup" aria-pressed="false">Ocupação</button>
+          <button type="button" data-d="raca" aria-pressed="false">Raça/cor</button>
+        </div>
+        <div id="sr-graf" class="sr-graf"></div>
+        <div class="legend sr-leg">
+          <span><i style="background:var(--accent)"></i><span id="sr-l1">sua característica em MG</span></span>
+          <span><i style="background:var(--gold)"></i>a mesma na região</span>
+          <span><i class="sr-tr"></i>todas as candidaturas de MG</span>
+        </div>
+        <details class="sr-num"><summary>Ver os números</summary><div class="qe-tab"><table id="sr-tab"><thead></thead><tbody></tbody></table></div></details>
+        <p class="hint" id="sr-nota" style="margin-top:10px"></p>
+      </section>
+
+      <section class="panel" id="qe-panel">
+        <div class="eyebrow">Quem se elegeu · população (Censo 2022), candidaturas e eleitos (2016–2024)</div>
+        <p class="cmp" id="qe-retrato" style="margin:6px 0 12px"></p>
+        <div class="qe-seg" role="group" aria-label="Característica">
+          <button type="button" data-d="sexo" aria-pressed="true">Sexo</button>
+          <button type="button" data-d="fx" aria-pressed="false">Faixa etária</button>
+          <button type="button" data-d="raca" aria-pressed="false">Raça/cor</button>
+        </div>
+        <p class="qe-destaque" id="qe-destaque"></p>
+        <div class="qe-tab">
+          <table id="qe-tab">
+            <thead><tr><th scope="col">Grupo</th><th scope="col" class="num"><span class="lg">População</span><span class="sm">Pop.</span></th><th scope="col" class="num"><span class="lg">Candidaturas</span><span class="sm">Cand.</span></th><th scope="col" class="num">Eleitos</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="legend qe-leg">
+          <span><i class="qe-c1"></i>população</span><span><i class="qe-c2"></i>candidaturas</span><span><i class="qe-c3"></i>eleitos</span>
+        </div>
+        <p class="hint" id="qe-nota" style="margin-top:10px"></p>
+      </section>
+
+      <section class="panel">
+        <h2 id="vt-title">Quantos votos são necessários</h2>
+        <p class="hint" style="margin:-6px 0 14px" id="vt-sub"></p>
+        <div class="vt-hero">
+          <div>
+            <div class="eyebrow">Votos necessários, cenário provável</div>
+            <div class="big" id="vt-need">—</div>
+            <div class="cmp" id="vt-needtxt"></div>
+          </div>
+          <div class="facts vt-facts">
+            <div class="fact"><b id="vt-val">—</b><span>votos válidos projetados</span></div>
+            <div class="fact"><b id="vt-qe">—</b><span>quociente eleitoral projetado</span></div>
+            <div class="fact"><b id="vt-ch">—</b><span id="vt-chlab">votos projetados do partido</span></div>
+            <div class="fact"><b id="vt-cad">—</b><span>cadeiras projetadas para o partido</span></div>
+          </div>
+        </div>
+        <div class="vt-cond" id="vt-cond" hidden></div>
+        <div class="vt-cond" id="vt-nota24" hidden></div>
+        <div class="row2 vt-inputs">
+          <label for="vt-chin">Votos do partido, contando os seus (ajuste)
+            <input id="vt-chin" type="number" min="0" step="10" placeholder="projeção">
+            <span class="hint">Em branco usa a projeção. Teste quantos votos o partido precisa somar.</span>
+          </label>
+          <label for="vt-nin">Candidatos do partido
+            <input id="vt-nin" type="number" min="1" max="60">
+            <span class="hint" id="vt-nhint"></span>
+          </label>
+        </div>
+        <div class="tablebox" style="margin-top:14px">
+          <table>
+            <thead><tr><th>Cenário</th><th class="n">Válidos</th><th class="n">Quociente</th><th class="n">Partido, com os seus</th><th class="n">Cadeiras</th><th class="n">Seus votos</th></tr></thead>
+            <tbody id="vt-tb"></tbody>
+          </table>
+        </div>
+        <p class="hint" id="vt-ref" style="margin-top:10px"></p>
+        <p class="aviso-curto">Simulação baseada em eleições passadas. O número real de votos necessários em 2028 pode ser bem diferente.</p>
+        <details style="margin-top:8px">
+          <summary>Distribuição projetada das cadeiras entre os partidos e federações</summary>
+          <div class="tablebox" style="margin-top:8px">
+            <table>
+              <thead id="vt-disthead"><tr><th>Partido ou federação</th><th class="n">Votos projetados</th><th class="n">% dos válidos</th><th class="n">Cadeiras</th></tr></thead>
+              <tbody id="vt-dist"></tbody>
+            </table>
+          </div>
+          <p class="hint" id="vt-distnota" style="margin-top:8px"></p>
+        </details>
+      </section>
+
+      <section class="panel">
+        <details>
+          <summary>De onde vêm os números e limitações</summary>
+          <p><b>Perfis parecidos.</b> Base: arquivos <code>consulta_cand</code> do TSE para Minas Gerais, cargo de vereador, eleições de 2016, 2020 e 2024. Cada candidatura apta conta uma vez; eleita = "eleito", "eleito por QP" ou "eleito por média"; não eleita = "suplente" ou "não eleito". Candidaturas indeferidas, renunciadas ou sem resultado ficam de fora. A taxa é o número de eleitas dividido pelo de candidaturas com a característica, no município e em Minas Gerais. A escolaridade usa a nomenclatura atual do TSE; raça/cor é declarada ao TSE desde 2016. Abaixo de 30 candidaturas numa característica, a taxa do município é marcada como "poucos casos".</p>
+          <p><b>Votos necessários.</b> Votos válidos de 2028 projetados pelos de 2024 (no teste com 2016, 2020 e 2024, repetir a eleição anterior errou menos que modelos de tendência: erro mediano de 5,6%); os cenários difícil e favorável usam os percentis 90 e 10 desse erro. A participação de cada partido ou federação é a que ele teve em 2024. As cadeiras são distribuídas pelo quociente eleitoral, quociente partidário e sobras por maiores médias entre os partidos e federações com pelo menos 80% do quociente (Código Eleitoral, arts. 106 a 109); aplicada aos votos reais de 2024, essa regra acerta o número de eleitos de 96% dos partidos e federações. Os votos necessários são a fração dos votos do partido que o último eleito costuma ter quando o partido elege aquele número de vereadores, conforme o número de candidatos (eleições de 2020 e 2024), respeitando o mínimo individual de 10% ou 20% do quociente. O número de cadeiras de 2028 é suposto igual ao de 2024, e as federações podem mudar.</p>
+          <ul>
+            <li>Os números descrevem eleições passadas. Não são previsão, não indicam a chance de uma candidatura e não mostram causa e efeito.</li>
+            <li>Federação: desde 2022, partidos federados disputam como se fossem um só partido (Lei 14.208/2021). Com a opção marcada, o app soma os partidos de cada federação de 2024.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </div>
+  </div>
+
+  <div id="tab-edu" role="tabpanel" aria-labelledby="tb-edu" hidden>
+    <div class="stack">
+      <section class="panel">
+        <h2>Como um vereador é eleito</h2>
+        <p class="lead">Na eleição de vereador você não disputa só contra os outros candidatos. Primeiro, o seu <b>partido</b> (ou a federação, que conta como um só partido) precisa conquistar cadeiras com a soma dos votos de todos os candidatos dele e da legenda. Depois, essas cadeiras vão para os <b>mais votados dentro do partido</b>. Por isso, ter "muitos votos" pode não bastar, e uma promessa de que "poucos votos elegem" quase nunca se confirma.</p>
+        <div class="edu-top">
+          <label for="emun">Município
+            <input id="emun" list="munlist" placeholder="Digite o município…">
+          </label>
+          <label for="echapa">Destacar um partido ou federação de 2024
+            <select id="echapa"></select>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel" aria-live="polite">
+        <div class="eyebrow">O que aconteceu na eleição de 2024</div>
+        <div class="munname" id="e-mun">—</div>
+        <div class="kpis">
+          <div><b id="e-n">—</b><span>candidatos a vereador</span></div>
+          <div><b id="e-el">—</b><span id="e-ellab">eleitos</span></div>
+          <div><b id="e-chz">—</b><span id="e-chzlab">partidos e federações que não elegeram ninguém</span></div>
+          <div><b id="e-acima">—</b><span>candidatos com mais votos que o último eleito e que não se elegeram</span></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 id="e-conta-t">A conta, passo a passo</h2>
+        <ol class="steps">
+          <li><div><h3>Contam só os votos válidos</h3><p id="e-p1"></p></div></li>
+          <li><div><h3>Quociente eleitoral: quantos votos “vale” uma cadeira</h3><p id="e-p2"></p></div></li>
+          <li><div><h3>Quociente partidário: as cadeiras de cada partido</h3><p id="e-p3"></p></div></li>
+          <li><div><h3>Sobras: as cadeiras que restaram</h3><p id="e-p4"></p></div></li>
+          <li><div><h3>Dentro do partido: quem fica com as cadeiras</h3><p id="e-p5"></p></div></li>
+        </ol>
+        <div class="tablebox" style="margin-top:16px">
+          <table>
+            <thead><tr><th>Partido ou federação</th><th class="n">Votos</th><th class="n">Só legenda</th><th class="n">Candidatos</th><th class="n">Votos ÷ quociente</th>
+              <th class="n">Cadeiras (quociente)</th><th class="n">Cadeiras (sobras)</th><th class="n">Mais votado</th><th class="n">Último eleito</th><th class="n">Mais votado não eleito</th></tr></thead>
+            <tbody id="e-tb"></tbody>
+          </table>
+        </div>
+        <p class="hint" style="margin-top:10px">Dados oficiais do TSE, situação de cada candidato ao fim da apuração de 2024. Decisões judiciais posteriores podem ter mudado algum resultado. Os nomes dos candidatos não são mostrados.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Onde ficaram os candidatos</h2>
+        <p class="hint" style="margin:-6px 0 14px" id="e-hist-sub"></p>
+        <div class="hist" id="e-hist"></div>
+        <div class="legend"><span><i style="background:var(--accent)"></i>eleitos</span><span><i style="background:color-mix(in srgb, var(--muted) 45%, transparent)"></i>não eleitos</span></div>
+      </section>
+
+      <section class="panel">
+        <h2>Mitos e verdades</h2>
+        <p class="hint" style="margin:-6px 0 14px">Frases comuns na época de montar as listas de candidatos, conferidas com os dados do município.</p>
+        <div class="mitos" id="e-mitos"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Antes de aceitar ser candidato, pergunte ao partido</h2>
+        <p class="hint" style="margin:-6px 0 14px" id="e-perg-sub"></p>
+        <ol class="perguntas" id="e-perg"></ol>
+      </section>
+
+      <section class="panel">
+        <h2>Glossário</h2>
+        <div class="glossario" id="e-glos"></div>
+        <p class="hint" style="margin-top:12px">Fontes: Código Eleitoral (Lei 4.737/1965), arts. 106 a 112; Lei 9.504/1997, art. 10; Lei 14.211/2021; Lei 14.208/2021 (federações); Emenda Constitucional 97/2017 (fim das coligações para vereador e cláusula de desempenho dos partidos); Emenda Constitucional 117/2022; Súmula 73 do TSE; STF, ADIs 7228, 7263 e 7325. Conteúdo informativo, que não substitui orientação jurídica.</p>
+      </section>
+    </div>
+  </div>
+
+  <div id="tab-mapa" role="tabpanel" aria-labelledby="tb-mapa" hidden>
+    <div class="stack">
+      <section class="panel">
+        <h2>Onde o partido ou o candidato teve votos em <span class="mp-ano">2024</span></h2>
+        <p class="lead">Votos para vereador em 2024 somados por <b>local de votação</b> (a escola ou prédio onde ficam as seções). Escolha um partido ou federação e, se quiser, um candidato. Quanto mais escuro o calor, mais votos ali. Use "% dos válidos no local" para ver os redutos: onde o partido ou o candidato pesa mais, independentemente do tamanho do local.</p>
+        <div class="mp-top">
+          <label for="mmun">Município
+            <input id="mmun" list="munlist" placeholder="Digite o município…">
+          </label>
+          <label for="mchapa">Partido ou federação
+            <select id="mchapa"></select>
+          </label>
+          <label for="mcand" class="mp-cand">Candidato
+            <select id="mcand"><option value="">Todos do partido</option></select>
+          </label>
+        </div>
+        <div class="mp-ctl">
+          <div><div class="eyebrow" style="margin-bottom:4px">Medida</div>
+            <span class="seg" id="mp-met"><button type="button" data-v="abs" aria-pressed="true">Votos</button><button type="button" data-v="pct" aria-pressed="false">% dos válidos no local</button></span></div>
+          <div><div class="eyebrow" style="margin-bottom:4px">Enquadrar</div>
+            <span class="seg" id="mp-zoom"><button type="button" data-v="cidade" aria-pressed="true">Área urbana</button><button type="button" data-v="todos" aria-pressed="false">Município inteiro</button></span></div>
+          <span class="hint" id="mp-fedhint"></span>
+        </div>
+      </section>
+
+      <section class="panel" aria-live="polite">
+        <div class="eyebrow">Eleição de <span class="mp-ano">2024</span> · vereador · 1º turno</div>
+        <div class="munname" id="mp-mun">—</div>
+        <div class="mp-grid">
+          <div>
+            <div id="mp-mapa" role="img" aria-label="Mapa de calor dos votos por local de votação"></div>
+            <div class="mp-leg"><span id="mp-min">0</span><span class="rampa"></span><span id="mp-max"></span></div>
+            <p class="hint" id="mp-legdesc" style="margin:0"></p>
+          </div>
+          <div>
+            <div class="mp-kpis">
+              <div><b id="mp-k1">—</b><span id="mp-k1l">votos do partido</span></div>
+              <div><b id="mp-k2">—</b><span>dos votos válidos do município</span></div>
+              <div><b id="mp-k3">—</b><span>locais de votação</span></div>
+              <div><b id="mp-k4">—</b><span>eleitores aptos</span></div>
+            </div>
+            <div class="tablebox" style="margin-top:12px; max-height:440px">
+              <table>
+                <thead><tr><th>Local</th><th class="n">Votos</th><th class="n">% válidos</th></tr></thead>
+                <tbody id="mp-tb"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="hint" id="mp-nota" style="margin-top:12px"></p>
+      </section>
+    </div>
+  </div>
+
+  <div id="tab-cam" role="tabpanel" aria-labelledby="tb-cam" hidden>
+    <div class="stack">
+      <section class="panel">
+        <h2>Quem volta à Câmara</h2>
+        <p class="lead">A cada eleição, parte dos vereadores tenta continuar na Câmara, parte consegue e parte dá lugar a gente nova. Aqui você vê, para cada cidade, quem foi <b>reeleito</b>, quem <b>voltou depois de um tempo</b> e quem é <b>estreante</b>, e quanto a Câmara se renovou desde 2000. As palavras estão explicadas no fim da página.</p>
+        <div class="edu-top">
+          <label for="cmun">Município
+            <input id="cmun" list="munlist" placeholder="Digite o município…">
+          </label>
+        </div>
+      </section>
+
+      <section class="panel" aria-live="polite">
+        <div class="eyebrow">De 2020 para 2024</div>
+        <div class="munname" id="cam-mun">—</div>
+        <div class="cam-grid">
+          <div>
+            <h3>O que aconteceu com quem foi eleito em 2020</h3>
+            <p class="cam-big" id="cam-f1"></p>
+            <div class="rbar" id="cam-b1"></div>
+            <div class="rleg" id="cam-l1"></div>
+          </div>
+          <div>
+            <h3>Quem é a Câmara eleita em 2024</h3>
+            <p class="cam-big" id="cam-f2"></p>
+            <div class="rbar" id="cam-b2"></div>
+            <div class="rleg" id="cam-l2"></div>
+          </div>
+        </div>
+        <p class="hint" id="cam-comp" style="margin-top:8px"></p>
+      </section>
+
+      <section class="panel">
+        <div class="cam-grid">
+          <div>
+            <h3 id="cam-t24">A Câmara eleita em 2024</h3>
+            <div class="tablebox" style="max-height:460px">
+              <table><thead><tr><th>Vereador (nome de urna)</th><th>Partido</th><th>Situação</th></tr></thead><tbody id="cam-tb24"></tbody></table>
+            </div>
+          </div>
+          <div>
+            <h3 id="cam-t20">Os eleitos de 2020, em 2024</h3>
+            <div class="tablebox" style="max-height:460px">
+              <table><thead><tr><th>Vereador (nome de urna)</th><th>Partido em 2020</th><th>Em 2024</th></tr></thead><tbody id="cam-tb20"></tbody></table>
+            </div>
+          </div>
+        </div>
+        <p class="hint" style="margin-top:10px">Nomes de urna e resultados dos arquivos públicos do TSE (dados abertos). Só os eleitos no resultado oficial: suplentes que assumiram durante o mandato não aparecem.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Eleição por eleição</h2>
+        <p class="hint" style="margin:-6px 0 12px" id="cam-serie-sub"></p>
+        <div class="tablebox">
+          <table id="cam-serie">
+            <thead><tr><th>Eleição</th><th class="n">Tentaram de novo</th><th class="n">Taxa de reeleição</th><th class="n">Renovação</th><th class="n">Voltaram depois de um tempo</th><th class="n">Estreantes</th></tr></thead>
+            <tbody id="cam-stb"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>O que quer dizer cada palavra</h2>
+        <div class="glossario" id="cam-glos"></div>
+        <p class="hint" style="margin-top:12px">Fonte dos conceitos: BARRETO, A. Reeleição parlamentar: reflexões metodológicas e análise do caso da Câmara de Vereadores de Pelotas (1976-2004). <i>Opinião Pública</i>, Campinas, v. 14, n. 1, p. 123-148, jun. 2008. DOI 10.1590/S0104-62762008000100005. Obras citadas por Barreto (apud): SANTOS, W. G. Eleição, representação, política substantiva. <i>Dados</i>, v. 8, 1971; SANTOS, W. G. Da poliarquia à oligarquia? Eleições e demanda por renovação parlamentar. <i>Sociedade e Estado</i>, v. 12, n. 1, 1997; SANTOS, W. G. <i>Votos e partidos: almanaque de dados eleitorais</i>. Rio de Janeiro: FGV, 2002; FLEISCHER, D. Renovação política – Brasil 1978: eleições parlamentares sob a égide do "Pacote de Abril". <i>Revista de Ciência Política</i>, v. 23, n. 2, 1980. Dados: Tribunal Superior Eleitoral, Portal de Dados Abertos (candidaturas a vereador em Minas Gerais, 2000 a 2024).</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script src="perfil.js" charset="utf-8"></script>
+<script src="votos.js" charset="utf-8"></script>
+<script src="educa.js" charset="utf-8"></script>
+<script src="serie.js" charset="utf-8"></script>
+<script src="renovacao.js" charset="utf-8"></script>
+<script>
+(async function () {
+  let P = window.PERFIL;
+  if (!P) {
+    try { P = await (await fetch("perfil.json")).json(); }
+    catch (e) { document.getElementById("h-mun").textContent = "Erro ao carregar perfil.json"; return; }
+  }
+  let SR = window.SERIE;
+  const RV = window.RENOV;          // quem volta à Câmara (renovacao.js)
+  if (!SR) {
+    try { SR = await (await fetch("serie.json")).json(); } catch (e) { SR = null; }
+  }
+  // taxas 2016–2024 da região imediata (IBGE): soma dos municípios da região, mesmas contagens do município
+  const REG = {};
+  if (SR) for (const [cod, L] of Object.entries(P.local)) {
+    const r = SR.reg_de[cod]; if (!r) continue;
+    const R = REG[r] = REG[r] || { n_mun: 0, tot: [0, 0] };
+    R.n_mun++; R.tot[0] += (L.tot || [0, 0])[0]; R.tot[1] += (L.tot || [0, 0])[1];
+    for (const d of ["sexo", "fx", "esc", "ocup", "raca"]) for (const [c, [n, e]] of Object.entries(L[d] || {})) {
+      R[d] = R[d] || {}; const x = R[d][c] = R[d][c] || [0, 0]; x[0] += n; x[1] += e;
+    }
+  }
+  let VT = window.VOTOS;
+  if (!VT) {
+    try { VT = await (await fetch("votos.json")).json(); } catch (e) { VT = null; }
+  }
+  const $ = id => document.getElementById(id);
+  const fmtP = p => (p * 100).toLocaleString("pt-BR", { maximumFractionDigits: p < 0.1 ? 1 : 0, minimumFractionDigits: p < 0.1 ? 1 : 0 }) + "%";
+  const norm = s => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().trim();
+
+  // preencher controles
+  P.escolaridades.forEach(e => $("esc").add(new Option(e, e, false, e === "Superior completo")));
+  $("raca").add(new Option("Não informar", ""));
+  P.racas.forEach(r => $("raca").add(new Option(r, r, false, r === "Parda")));
+  // ocupações em seções (só organizam a lista; cada ocupação mantém a própria taxa), da mais comum para a menos comum
+  const rotOcup = o => o.charAt(0) + o.slice(1).toLowerCase();
+  (P.ocup_secoes || [["Ocupações", P.ocupacoes]]).forEach(([sec, lista]) => {
+    const g = document.createElement("optgroup"); g.label = sec;
+    lista.forEach(o => g.appendChild(new Option(rotOcup(o), o, false, o === "PROFESSOR DE ENSINO FUNDAMENTAL")));
+    $("ocup").appendChild(g);
+  });
+  $("munlist").innerHTML = P.municipios.map(m => `<option value="${m.nome}">`).join("");
+  const munByName = new Map(P.municipios.map(m => [norm(m.nome), m]));
+
+  function faixa(idade) {
+    for (const f of P.faixas_idade) {
+      if (f === "70+") { if (idade >= 70) return f; continue; }
+      const [lo, hi] = f.split("–").map(Number);
+      if (idade >= lo && idade <= hi) return f;
+    }
+    return idade < 18 ? P.faixas_idade[0] : "70+";
+  }
+
+  // abaixo deste número de candidaturas na categoria, a taxa do município é marcada como "poucos casos"
+  const MIN_CASOS = 30;
+
+  function calc() {
+    const m = munByName.get(norm($("mun").value));
+    if (!m) { $("h-mun").textContent = "Escolha um município da lista"; return; }
+    const idade = Math.max(18, Math.min(95, +$("idade").value || 18));
+    const fx = faixa(idade);
+    const ocup = norm($("ocup").value);
+    const raca = $("raca").value;
+    const L = P.local[m.cod] || {}, G = P.mg;
+    const codReg = SR ? SR.reg_de[m.cod] : null, RG = codReg ? REG[codReg] : null, nomeReg = codReg ? SR.regioes[codReg] : "";
+    const cel = (src, dim, cat) => (src[dim] && src[dim][cat]) || [0, 0];
+    const ocupConhecida = !!G.ocup[ocup];
+    $("ocuphint").className = "hint" + (!ocup || ocupConhecida ? "" : " warn");
+    const secOcup = (P.ocup_secoes || []).find(([, l]) => l.includes(ocup));
+    $("ocuphint").textContent = !ocup ? "Escolha a ocupação para ver a linha dela." :
+      ocupConhecida ? `Selecionada: ${ocup.toLowerCase()}${secOcup ? ` (seção ${secOcup[0].toLowerCase()})` : ""}. Ocupações como declaradas ao TSE; as seções só organizam a lista.` : "Ocupação não encontrada entre as candidaturas de 2016–2024.";
+
+    // taxa observada de eleição, 2016–2024: no município e em MG, uma característica por vez
+    const [nT, eT] = L.tot || [0, 0];
+    const tGeral = nT ? eT / nT : 0;
+    const linhas = [["Sexo", $("sexo").value, "sexo", $("sexo").value],
+      ["Faixa etária", fx + " anos", "fx", fx],
+      ["Escolaridade", $("esc").value, "esc", $("esc").value],
+      ["Ocupação", ocup ? ocup.toLowerCase() : "—", "ocup", ocup]];
+    if (raca) linhas.push(["Raça/cor", raca, "raca", raca]);
+    const rows = linhas.map(([k, cat, d, v]) => {
+      const [n, e] = v ? cel(L, d, v) : [0, 0], [nm, em] = v ? cel(G, d, v) : [0, 0];
+      const [nr, er] = v && RG ? cel(RG, d, v) : [0, 0];
+      return { k, cat, n, e, t: n ? e / n : null, nm, tm: nm ? em / nm : null, nr, tr: nr ? er / nr : null };
+    });
+    const mx = Math.max(tGeral, ...rows.map(r => Math.max(r.t || 0, r.tm || 0)), 0.01) * 1.08;
+    const pos = x => Math.min(100, x / mx * 100).toFixed(1);
+    const linha = (k, cat, n, e, t, tm, neutra, nr, tr) => {
+      const poucos = n < MIN_CASOS;
+      const cor = neutra ? "var(--muted)" : poucos ? "color-mix(in srgb, var(--muted) 45%, transparent)" : t >= tGeral ? "var(--bar)" : "var(--bar-neg)";
+      return `<div class="pf-row${neutra ? " geral" : ""}"><div class="k">${k}<small title="${cat}">${cat}</small></div>
+        <div class="pf-track">${t != null ? `<div class="pf-fill" style="width:${pos(t)}%;background:${cor}"></div>` : ""}
+          <div class="pf-geral" style="left:${pos(tGeral)}%"></div>${tm != null ? `<div class="pf-mg" style="left:${pos(tm)}%" title="Minas Gerais: ${fmtP(tm)}"></div>` : ""}</div>
+        <div class="v">${t != null ? fmtP(t) : "—"}<small>${n ? `${fmtN(e)} de ${fmtN(n)}` : "sem casos"}${n && poucos && !neutra ? " · poucos casos" : ""}</small></div>
+        <div class="v mg" title="${RG ? "Região imediata de " + nomeReg + (nr ? ": " + fmtN(nr) + " candidaturas" : "") : ""}">${tr != null ? fmtP(tr) : "—"}${tr != null && nr < MIN_CASOS ? "<small>poucos</small>" : ""}</div>
+        <div class="v mg">${tm != null ? fmtP(tm) : "—"}</div></div>`;
+    };
+    $("pf").innerHTML = linha("Todas as candidaturas", "do município", nT, eT, nT ? tGeral : null, G.tot[1] / G.tot[0], true,
+        RG ? RG.tot[0] : 0, RG && RG.tot[0] ? RG.tot[1] / RG.tot[0] : null) +
+      rows.map(r => linha(r.k, r.cat, r.n, r.e, r.t, r.tm, false, r.nr, r.tr)).join("");
+    $("h-mun").textContent = m.nome;
+    $("h-geral").innerHTML = nT
+      ? `Em ${m.nome}, <b>${fmtN(eT)} de ${fmtN(nT)}</b> candidaturas a vereador se elegeram em 2016, 2020 e 2024 (<b>${fmtP(tGeral)}</b>). Abaixo, o mesmo cálculo só para quem tinha cada uma das suas características.${RG ? ` A coluna “Região” soma os ${RG.n_mun} municípios da região imediata de ${nomeReg} (IBGE).` : ""}`
+      : `Sem candidaturas registradas em ${m.nome} de 2016 a 2024.`;
+
+    // eleição de 2024: candidaturas com votação válida (mesma contagem da aba "Entenda a eleição")
+    const nCand = ED && ED.municipios[m.cod] ? ED.municipios[m.cod].n : m.cand;
+    $("h-cad").textContent = m.cad;
+    $("h-cand").textContent = nCand.toLocaleString("pt-BR") + ` (${(nCand / m.cad).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} por vaga)`;
+    $("h-fem").textContent = `${m.fem_eleitas} / ${m.fem_cand}`;
+    $("h-idade").textContent = m.idade_med_eleitos ? m.idade_med_eleitos.toLocaleString("pt-BR") + " anos" : "—";
+    $("hl-ocup").innerHTML = (L.top_ocup_eleitos || []).map(([o, n]) =>
+      `<li>${o.toLowerCase()} <span>· ${n} ${n === 1 ? "eleito" : "eleitos"}</span></li>`).join("") || "<li>Sem dados</li>";
+    quemSeElegeu(m, L, { sexo: $("sexo").value, fx, raca });
+    evolucao(m, codReg, nomeReg, { sexo: $("sexo").value, fx, esc: $("esc").value, ocup, raca });
+    calcVotos(m);
+  }
+
+  // ------------------------------------------------------------ evolução eleição por eleição (1996–2024, sem somar anos)
+  let srDim = "sexo";
+  const SR_NOME = { sexo: "Sexo", fx: "Idade", esc: "Escolaridade", ocup: "Ocupação", raca: "Raça/cor" };
+  function evolucao(m, codReg, nomeReg, voce) {
+    const painel = $("sr-panel");
+    if (!SR) { painel.hidden = true; return; }
+    const d = srDim, cat = voce[d];
+    const rotCat = !cat ? "" : d === "fx" ? cat + " anos" : d === "sexo" ? (cat === "Feminino" ? "mulheres" : "homens") : cat.toLowerCase();
+    const anos = SR.anos.map(String), reg = codReg ? SR.serie_reg[codReg] : null, comReg = !!reg && d !== "ocup";
+    const pega = (s, ano) => { const x = s && s[ano]; const c = x && x[d] && x[d][cat]; return c ? { n: c[0], e: c[1], t: c[0] ? c[1] / c[0] : null } : null; };
+    const ok = p => p && p.n >= MIN_CASOS ? p.t : null;
+    const s1 = anos.map(a => cat ? pega(SR.serie_mg, a) : null), s2 = anos.map(a => comReg && cat ? pega(reg, a) : null);
+    const s3 = anos.map(a => { const t = SR.serie_mg[a].tot; return { n: t[0], e: t[1], t: t[1] / t[0] }; });
+    const v1 = s1.map(ok), v2 = s2.map(ok), v3 = s3.map(p => p.t);
+    $("sr-l1").textContent = cat ? `${rotCat} em MG` : "sua característica em MG";
+    if (!cat) {
+      $("sr-graf").innerHTML = ""; $("sr-tab").tHead.innerHTML = ""; $("sr-tab").tBodies[0].innerHTML = "";
+      $("sr-txt").textContent = d === "raca" ? "Informe a raça/cor no formulário para ver a evolução do seu grupo." : "Escolha a característica no formulário.";
+      $("sr-nota").textContent = ""; return;
+    }
+    // gráfico de linhas (SVG)
+    const W = 640, H = 230, ml = 44, mr = 14, mt = 12, mb = 28;
+    const todos = [...v1, ...v2, ...v3].filter(x => x != null), ymax = Math.max(...todos, 0.01) * 1.12;
+    const passo = ymax > 0.4 ? 0.1 : ymax > 0.2 ? 0.05 : ymax > 0.08 ? 0.02 : 0.01;
+    const X = i => ml + i * (W - ml - mr) / (anos.length - 1), Y = v => mt + (1 - v / ymax) * (H - mt - mb);
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Taxa de eleição por eleição, 1996 a 2024">`;
+    for (let g = 0; g <= ymax + 1e-9; g += passo) svg += `<line class="grade" x1="${ml}" x2="${W - mr}" y1="${Y(g)}" y2="${Y(g)}"/><text class="eixo" x="${ml - 6}" y="${Y(g) + 4}" text-anchor="end">${Math.round(g * 100)}%</text>`;
+    anos.forEach((a, i) => { svg += `<text class="eixo" x="${X(i)}" y="${H - 8}" text-anchor="middle">${a}</text>`; });
+    const linhaSvg = (vals, cor, extra, ser, rot) => {
+      let dd = "", ab = false;
+      vals.forEach((v, i) => { if (v == null) { ab = false; return; } dd += `${ab ? "L" : "M"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`; ab = true; });
+      let s = `<path d="${dd}" fill="none" stroke="${cor}" stroke-width="2.5" ${extra}/>`;
+      vals.forEach((v, i) => { if (v != null) s += `<circle cx="${X(i)}" cy="${Y(v)}" r="3.5" fill="${cor}"><title>${rot} em ${anos[i]}: ${fmtP(v)}${ser[i] ? ` (${fmtN(ser[i].e)} de ${fmtN(ser[i].n)})` : ""}</title></circle>`; });
+      return s;
+    };
+    svg += linhaSvg(v3, "var(--muted)", 'stroke-dasharray="5 4" stroke-width="1.5"', s3, "Todas as candidaturas de MG");
+    if (comReg) svg += linhaSvg(v2, "var(--gold)", "", s2, `${rotCat} na região`);
+    svg += linhaSvg(v1, "var(--accent)", "", s1, `${rotCat} em MG`) + "</svg>";
+    $("sr-graf").innerHTML = svg;
+    // tabela com os números
+    $("sr-tab").tHead.innerHTML = `<tr><th>Eleição</th><th>${rotCat} em MG</th>${comReg ? `<th>na região</th>` : ""}<th>todas em MG</th></tr>`;
+    const cel = p => p ? `${fmtP(p.t)} <small>${fmtN(p.e)}/${fmtN(p.n)}</small>` : "—";
+    $("sr-tab").tBodies[0].innerHTML = anos.map((a, i) => `<tr><td>${a}</td><td>${cel(s1[i])}</td>${comReg ? `<td>${cel(s2[i])}</td>` : ""}<td>${fmtP(s3[i].t)}</td></tr>`).join("");
+    // frase: primeira e última eleição com dado
+    const iVal = v1.map((v, i) => v != null ? i : -1).filter(i => i >= 0);
+    $("sr-txt").innerHTML = iVal.length >= 2
+      ? `Em MG, a taxa de eleição de <b>${rotCat}</b> foi de <b>${fmtP(v1[iVal[0]])}</b> em ${anos[iVal[0]]} e de <b>${fmtP(v1[iVal.at(-1)])}</b> em ${anos[iVal.at(-1)]}. Todas as candidaturas: ${fmtP(v3[iVal[0]])} e ${fmtP(v3[iVal.at(-1)])}.`
+      : iVal.length === 1 ? `Em MG, só há dado suficiente de ${rotCat} em ${anos[iVal[0]]}: ${fmtP(v1[iVal[0]])}.`
+      : `Poucas candidaturas de ${rotCat} em MG por eleição para mostrar a evolução.`;
+    $("sr-nota").textContent = "Cada ponto é uma eleição; os anos não são somados. Pontos com menos de 30 candidaturas ficam de fora. " +
+      (comReg ? `Região: região imediata de ${nomeReg} (IBGE). ` : d === "ocup" ? "A ocupação aparece só para MG: por região e eleição, os grupos ficam pequenos demais. " : "") +
+      (d === "raca" ? "Raça/cor é declarada ao TSE só desde 2016. " : "") +
+      (d === "ocup" ? "Os nomes de algumas ocupações mudaram no TSE ao longo do tempo; anos sem o nome atual aparecem sem dado. " : "") +
+      (d === "sexo" ? "A partir de 2012 a cota de candidaturas de mulheres passou a ser cobrada, e o número de candidatas dobrou. " : "") +
+      "Até 2016 havia coligações; desde 2020 cada partido ou federação concorre sozinho.";
+  }
+  document.querySelectorAll(".sr-seg button").forEach(b => b.addEventListener("click", () => {
+    srDim = b.dataset.d;
+    document.querySelectorAll(".sr-seg button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    calc();
+  }));
+
+  // ------------------------------------------------------------ quem se elegeu (composição, sem taxas nem modelo)
+  let qeDim = "sexo";
+  const QE_DIMS = { sexo: { nome: "Sexo", cats: ["Masculino", "Feminino"], rot: { Masculino: "Homens", Feminino: "Mulheres" } },
+                    fx: { nome: "Faixa etária", cats: P.faixas_idade, rot: {} },
+                    raca: { nome: "Raça/cor", cats: P.racas, rot: {} } };
+  const rotQE = (d, c) => QE_DIMS[d].rot[c] || (d === "fx" ? c + " anos" : c);
+  const pctQE = x => x === 0 ? "0%" : fmtP(x);
+  function quemSeElegeu(m, L, voce) {
+    const pop = (P.pop || {})[m.cod];
+    const [, eT] = L.tot || [0, 0];
+    // retrato: o grupo mais comum entre os eleitos em cada característica
+    const moda = d => Object.entries(L[d] || {}).filter(([c]) => c !== "OUTROS").sort((a, b) => b[1][1] - a[1][1])[0];
+    const partes = [["sexo", c => c === "Masculino" ? "homem" : "mulher"], ["fx", c => c + " anos"],
+      ["esc", c => c.toLowerCase()], ["raca", c => c.toLowerCase()], ["ocup", c => "ocupação " + c.toLowerCase()]]
+      .map(([d, f]) => { const x = moda(d); return x && x[1][1] ? `${f(x[0])} (${x[1][1]})` : null; }).filter(Boolean);
+    $("qe-retrato").innerHTML = eT
+      ? `Os <b>${fmtN(eT)} eleitos</b> de ${m.nome} em 2016, 2020 e 2024: o grupo mais comum em cada característica foi ${partes.slice(0, -1).join(", ")} e ${partes.at(-1)}.`
+      : `Sem eleitos registrados em ${m.nome} de 2016 a 2024.`;
+    const d = qeDim, D = QE_DIMS[d], src = L[d] || {};
+    const nC = D.cats.reduce((s, c) => s + ((src[c] || [0])[0]), 0), nE = D.cats.reduce((s, c) => s + ((src[c] || [0, 0])[1]), 0);
+    const pp = pop ? pop[d] : null, nP = pp ? D.cats.reduce((s, c) => s + (pp[c] || 0), 0) : 0;
+    const linhas = D.cats.map(c => {
+      const [cn, ce] = src[c] || [0, 0], pn = pp ? (pp[c] || 0) : 0;
+      return { c, p: nP ? pn / nP : null, k: nC ? cn / nC : 0, e: nE ? ce / nE : 0, cn, ce };
+    }).filter(r => r.cn || r.ce || (r.p || 0) >= 0.005);
+    const mx = Math.max(...linhas.map(r => Math.max(r.p || 0, r.k, r.e)), 0.01);
+    const w = x => (x / mx * 100).toFixed(1) + "%";
+    $("qe-tab").tBodies[0].innerHTML = linhas.map(r => `<tr${r.c === voce[d] ? ' class="voce"' : ""}>
+      <th scope="row" style="font-weight:inherit">${rotQE(d, r.c)}${r.c === voce[d] ? " · você" : ""}
+        <span class="qb" aria-hidden="true"><i class="qe-c1" style="width:${w(r.p || 0)}"></i><i class="qe-c2" style="width:${w(r.k)}"></i><i class="qe-c3" style="width:${w(r.e)}"></i></span></th>
+      <td class="num">${r.p != null ? pctQE(r.p) : "—"}</td>
+      <td class="num">${pctQE(r.k)}<small>${fmtN(r.cn)}</small></td>
+      <td class="num">${pctQE(r.e)}<small>${fmtN(r.ce)}</small></td></tr>`).join("");
+    const v = linhas.find(r => r.c === voce[d]);
+    $("qe-destaque").innerHTML = v
+      ? `<b>${rotQE(d, v.c)}</b> em ${m.nome}: ${v.p != null ? `${pctQE(v.p)} da população${d === "raca" ? "" : " adulta"}, ` : ""}${pctQE(v.k)} das candidaturas e <b>${pctQE(v.e)} dos eleitos</b> (${fmtN(v.ce)} de ${fmtN(nE)}).`
+      : d === "raca" ? "Informe a raça/cor no formulário para destacar o seu grupo." : "";
+    $("qe-nota").textContent = "Cada eleição conta separadamente: quem concorreu ou se elegeu em 2016, 2020 e 2024 aparece três vezes. " +
+      (d === "raca" ? "A população por raça/cor do Censo inclui todas as idades (a tabela do IBGE não separa por idade). "
+                    : "A população é a de 18 anos ou mais. ") +
+      (d === "fx" ? "A idade da população é a de 2022; a das candidaturas, a de cada eleição. " : "") +
+      "Fonte: IBGE, Censo 2022 (tabelas 9514 e 9605), e TSE.";
+  }
+  document.querySelectorAll("#qe-panel .qe-seg button").forEach(b => b.addEventListener("click", () => {
+    qeDim = b.dataset.d;
+    document.querySelectorAll("#qe-panel .qe-seg button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    calc();
+  }));
+
+  // ------------------------------------------------------------ módulo de votos
+  const fmtN = x => Math.round(x).toLocaleString("pt-BR");
+  let munVotos = null;
+
+  function qeDe(v, c) { const q = v / c, f = Math.floor(q); return q - f <= 0.5 ? f : Math.ceil(q); }
+  // mínimos legais (10%, 20% e 80% do quociente) exigem votação "igual ou superior": arredonda para cima
+  const minLegal = x => Math.ceil(x - 1e-9);
+
+  // Código Eleitoral arts. 106–109: QP para cada chapa; sobras por maiores médias entre chapas com ≥80% do QE
+  // (sem nenhuma apta, todas concorrem). Supõe candidatos com a votação individual mínima.
+  function distribuir(votos, cad) {
+    const V = Object.values(votos).reduce((a, b) => a + b, 0);
+    const QE = qeDe(V, cad);
+    const s = {};
+    for (const k in votos) s[k] = Math.floor(votos[k] / QE);
+    let aptas = Object.keys(votos).filter(k => votos[k] >= 0.8 * QE);
+    if (!aptas.length) aptas = Object.keys(votos);
+    let resto = cad - Object.values(s).reduce((a, b) => a + b, 0);
+    while (resto-- > 0) {
+      let best = aptas[0];
+      for (const k of aptas) if (votos[k] / (s[k] + 1) > votos[best] / (s[best] + 1)) best = k;
+      s[best]++;
+    }
+    return { s, QE, V };
+  }
+
+  function chapaDe(sig, fed) { return fed ? (VT.federacoes_2024[sig] || sig) : sig; }
+
+  // participação projetada de cada partido (ou federação): a que ele teve nos votos válidos de 2024
+  function listas(mv, fed) {
+    const V24 = mv.val[2], L = {};
+    for (const [sig, [, v24, , n24]] of Object.entries(mv.partidos)) {
+      if (!v24) continue;
+      const k = chapaDe(sig, fed);
+      L[k] = L[k] || { s: 0, n: 0 };
+      L[k].s += V24 ? v24 / V24 : 0; L[k].n += (n24 || 0);
+    }
+    const tot = Object.values(L).reduce((a, b) => a + b.s, 0) || 1;
+    for (const k in L) L[k].s /= tot;
+    return L;
+  }
+
+  function fatiaPosicao(n, k, q) {           // q: 0=p25, 1=p50, 2=p75
+    let fx = VT.faixas_n.findIndex(([lo, hi]) => n >= lo && n <= hi);
+    if (fx < 0) fx = VT.faixas_n.length - 1;
+    const c = VT.curva[fx];
+    let r = k;
+    while (r > 1 && !c[r]) r--;
+    // chapas que elegem mais do que o observado na curva: extrapola dividindo pela posição
+    return c[r] ? c[r][q] * r / k : 0.1;
+  }
+
+  function preencherPartidos(m) {
+    const mv = VT.municipios[m.cod];
+    if (munVotos === m.cod) return;
+    munVotos = m.cod;
+    const atual = $("partido").value;
+    // partidos com votos no município + os demais partidos das federações presentes (ex.: PSOL junto com REDE)
+    const F = VT.federacoes_2024;
+    const presentes = new Set(Object.keys(mv.partidos).filter(s => mv.partidos[s][1] > 0));   // com votos em 2024
+    for (const s of [...presentes]) if (F[s]) for (const t in F) if (F[t] === F[s]) presentes.add(t);
+    const L = [...presentes].sort((a, b) => a.localeCompare(b, "pt-BR"));
+    const sel = $("partido");
+    sel.innerHTML = "";
+    L.forEach(s => sel.add(new Option(F[s] ? `${s} · federação ${F[s].replace(/\s*\(.*\)$/, "")}` : s, s)));
+    sel.add(new Option("Outro partido", "__outro"));
+    sel.value = [...sel.options].some(o => o.value === atual) ? atual : L[0];
+    $("vt-nin").value = "";
+  }
+
+  // chapa escolhida: participação projetada nos votos válidos (ou a digitada) e nº de candidatos.
+  // Usada no módulo de votos.
+  function chapaAtual(m) {
+    if (!VT || !VT.municipios[m.cod]) return null;
+    preencherPartidos(m);
+    const mv = VT.municipios[m.cod];
+    const sig = $("partido").value, fed = $("fed").checked;
+    const L = listas(mv, fed);
+    const chave = sig === "__outro" ? "Seu partido" : chapaDe(sig, fed);
+    if (!L[chave]) L[chave] = { s: 0, n: 0 };
+    // padrão: limite legal de registro por partido/federação (100% das cadeiras + 1; Lei 9.504/1997, art. 10)
+    const nMax = mv.cad + 1;
+    const n = +$("vt-nin").value || nMax;
+    const base = mv.val28 || mv.val[2];
+    const chIn = +$("vt-chin").value;
+    const share = Math.min(0.99, chIn > 0 ? chIn / (base * VT.faixa_previsao[1]) : L[chave].s);
+    return { mv, sig, fed, L, chave, nMax, n, base, chIn, share };
+  }
+
+  function calcVotos(m) {
+    if (!VT) { $("vt-sub").textContent = "Arquivo votos.json não encontrado."; return; }
+    const { mv, sig, fed, L, chave, nMax, n, base, share: shareCh } = chapaAtual(m);
+    const emFed = sig !== "__outro" && VT.federacoes_2024[sig];
+    $("partidohint").textContent = emFed ? (fed ? `Conta como um só partido: ${VT.federacoes_2024[sig]}. As federações de 2028 podem ser outras.` : "Federação ignorada: o partido conta sozinho.") : "";
+    if (!$("vt-nin").value) $("vt-nin").placeholder = nMax;
+    $("vt-nhint").textContent = `Padrão: o máximo permitido (${mv.cad} cadeiras + 1 = ${nMax}).` +
+      (L[chave].n ? ` Em 2024 o partido lançou ${L[chave].n}.` : "");
+    const fx = VT.faixa_previsao;                    // razão real/previsto p10, p50, p90
+
+    function cenario(fv, q) {
+      const V = base * fv;
+      const votos = {};
+      for (const k in L) votos[k] = (k === chave ? shareCh : L[k].s * (1 - shareCh) / Math.max(1e-9, 1 - L[chave].s)) * V;
+      let { s, QE } = distribuir(votos, mv.cad);
+      let k = s[chave], vch = votos[chave], precisou = false, votosCom = null, sCom = null;
+      if (k === 0) {                                 // menor votação da chapa que elege 1
+        // o total de válidos fica fixo: os votos que a chapa ganha saem das demais, na proporção delas
+        const resto = Math.max(1e-9, V - vch);
+        const com = x => { const t = {}; for (const j in votos) t[j] = j === chave ? x : votos[j] * (V - x) / resto; return t; };
+        let lo = vch, hi = V;
+        for (let i = 0; i < 40; i++) {
+          const mid = (lo + hi) / 2;
+          if (distribuir(com(mid), mv.cad).s[chave] >= 1) hi = mid; else lo = mid;
+        }
+        vch = hi; k = 1; precisou = true;
+        votosCom = com(hi);
+        const dCom = distribuir(votosCom, mv.cad);
+        QE = dCom.QE; sCom = dCom.s;
+      }
+      const qp = Math.floor(vch / QE);
+      const piso = minLegal((k <= qp ? 0.1 : 0.2) * QE);
+      const need = Math.max(fatiaPosicao(n, k, q) * vch, piso);
+      return { V, QE, vch, k, need, piso, precisou, s, votos, votosCom, sCom, vProj: votos[chave] };
+    }
+    const cen = [["Difícil", cenario(fx[2], 2)], ["Provável", cenario(fx[1], 1)], ["Favorável", cenario(fx[0], 0)]];
+    const p = cen[1][1];
+
+    $("vt-title").textContent = `Quantos votos são necessários em ${m.nome}`;
+    $("vt-sub").textContent = `Projeção para 2028 com ${mv.cad} cadeiras (as de 2024). Cada partido mantém a participação que teve nos votos válidos de 2024.`;
+    $("vt-need").textContent = "≈ " + fmtN(p.need);
+    // a cadeira disputada vem do quociente partidário (k ≤ QP) ou da sobra (k > QP): muda o mínimo individual
+    const viaSobra = p.k > Math.floor(p.vch / p.QE);
+    const vaga = viaSobra ? "uma vaga da sobra" : "uma vaga do quociente partidário";
+    const pisoTxt = `${fmtN(p.piso)} votos (${viaSobra ? "20%" : "10%"} do quociente eleitoral, mínimo individual para ${viaSobra ? "as sobras" : "o quociente partidário"})`;
+    const outros = Math.max(0, p.vch - p.need);
+    const corte80 = viaSobra && Math.abs(p.vch - 0.8 * p.QE) <= 0.01 * p.QE;
+    // votos necessários conforme o que os demais candidatos e a legenda somarem
+    const cenDemais = [...new Set([1, 0.85, 0.7].map(f => outros * f)
+      .map(d => `<li>se os demais somarem ${fmtN(d)}, você precisa de <b>≈ ${fmtN(Math.max(p.vch - d, p.piso))}</b></li>`))];
+    const chIn = +$("vt-chin").value;
+    $("vt-cond").hidden = !p.precisou;
+    $("vt-cond").innerHTML = p.precisou
+      ? `<p><b>Como chegar à ${vaga.replace("uma ", "")}.</b> Três condições: o partido somar pelo menos <b>${fmtN(p.vch)}</b> votos, contando os seus` +
+        (corte80 ? " (80% do quociente eleitoral, o mínimo para um partido entrar nas sobras)" : "") +
+        `; você ser o mais votado do partido; e você ter pelo menos ${pisoTxt}.</p>` +
+        (chIn > 0 && chIn < p.vch ? `<p>Com ${fmtN(chIn)} votos, o partido fica ${fmtN(p.vch - chIn)} abaixo disso. Se esses votos vierem de você, sua votação precisa subir na mesma medida.</p>` : "") +
+        `<p>Os ≈ ${fmtN(p.need)} votos supõem que os demais candidatos e a legenda somem ≈ ${fmtN(outros)}. Se somarem menos, seus votos precisam cobrir a diferença:</p><ul>${cenDemais.join("")}</ul>`
+      : "";
+    $("vt-needtxt").innerHTML = (p.precisou
+      ? `Na projeção o partido não elege ninguém. A cadeira ao alcance é <b>${vaga}</b>, e você teria de ser o mais votado do partido (veja as condições abaixo).`
+      : (p.k === 1 ? "Para ser o mais votado do partido." : `Para ficar entre os ${p.k} mais votados do partido.`) +
+        ` A ${p.k}ª cadeira do partido é <b>${vaga}</b>; o mínimo individual é de ${pisoTxt}.`) +
+      ` Faixa entre os cenários: ${fmtN(cen[2][1].need)} a ${fmtN(cen[0][1].need)} votos (${fmtP(p.need / p.V)} dos válidos).`;
+    $("vt-val").textContent = fmtN(p.V);
+    $("vt-qe").textContent = fmtN(p.QE);
+    $("vt-ch").textContent = fmtN(p.vch);
+    $("vt-chlab").textContent = p.precisou
+      ? `votos que o partido precisa somar para disputar ${vaga}, contando os seus. Repetindo 2024, ele somaria ${fmtN(p.vProj)}` +
+        (p.vch > p.vProj ? `; faltariam ${fmtN(p.vch - p.vProj)}` : "") +
+        `. Num partido com esse total, o mais votado costuma ter ≈ ${fmtN(p.need)} e os demais candidatos com a legenda ≈ ${fmtN(outros)}: os seus votos fazem parte do total, não se somam a ele`
+      : `votos projetados do partido, contando os seus: ≈ ${fmtN(p.need)} seus + ${fmtN(outros)} dos demais candidatos e da legenda`;
+    $("vt-cad").textContent = p.precisou ? `0 (1 ${viaSobra ? "pela sobra " : ""}com a votação acima)` : p.k;
+    $("vt-tb").innerHTML = cen.map(([nome, c]) => `<tr class="${nome === "Provável" ? "prov" : ""}"><td>${nome}</td>
+      <td class="n">${fmtN(c.V)}</td><td class="n">${fmtN(c.QE)}</td><td class="n">${fmtN(c.vch)}${c.precisou ? "*" : ""}</td>
+      <td class="n">${c.precisou ? "1*" : c.k}</td><td class="n">${fmtN(c.need)}</td></tr>`).join("");
+    // 2024: partido com votos para disputar a sobra que não elegeu porque o mais votado não chegou a 20% do quociente
+    const ch24 = sig !== "__outro" && ED && ED.municipios[m.cod] &&
+      ED.municipios[m.cod].chapas.find(c => c[0] === (VT.federacoes_2024[sig] || sig));
+    const qe24 = qeDe(mv.val[2], mv.cad), min80 = minLegal(0.8 * qe24), min20 = minLegal(0.2 * qe24);
+    const barrado = ch24 && ch24[1] >= min80 && ch24[4] + ch24[5] === 0 && ch24[6] < min20;
+    $("vt-nota24").hidden = !barrado;
+    $("vt-nota24").innerHTML = barrado
+      ? `<p><b>Atenção ao mínimo individual.</b> Em 2024 ${ch24[0] === sig ? "o " + sig : "a federação " + ch24[0]} somou ${fmtN(ch24[1])} votos, ` +
+        `o bastante para disputar uma vaga da sobra (o mínimo era ${fmtN(min80)}), mas não elegeu ninguém: o mais votado teve ${fmtN(ch24[6])} votos, ` +
+        `abaixo do mínimo individual de ${fmtN(min20)} (20% do quociente de 2024). Em 2028, a vaga da sobra só vem se o mais votado do partido ` +
+        `tiver pelo menos ${fmtN(minLegal(0.2 * p.QE))} votos (20% do quociente projetado).</p>`
+      : "";
+    const p24 = sig !== "__outro" && mv.partidos[sig];
+    $("vt-ref").innerHTML = `Referências de 2024: quociente eleitoral ${fmtN(qeDe(mv.val[2], mv.cad))}; eleito menos votado do município ${mv.menor_eleito24 != null ? fmtN(mv.menor_eleito24) : "—"} votos` +
+      (p24 && p24[4] != null ? `; último eleito do ${sig}: ${fmtN(p24[4])} votos` : p24 ? `; o ${sig} não elegeu ninguém` : "") +
+      `. Mínimo legal individual: 10% do quociente (${fmtN(minLegal(0.1 * p.QE))}) nas vagas do quociente partidário e 20% (${fmtN(minLegal(0.2 * p.QE))}) nas sobras.` +
+      (cen.some(c => c[1].precisou) ? " * votação que o partido precisaria para eleger 1." : "");
+    // distribuição: repetindo 2024 e, quando o partido não elege, também com a votação que elege 1
+    // (o total de válidos fica fixo: os votos a mais do partido saem dos demais, na proporção de cada um)
+    const com = p.precisou;
+    $("vt-disthead").innerHTML = com
+      ? `<tr><th rowspan="2">Partido ou federação</th><th colspan="2" class="n">Repetindo 2024</th><th colspan="2" class="n">Com a votação acima</th></tr>
+         <tr><th class="n">Votos</th><th class="n">Cadeiras</th><th class="n">Votos</th><th class="n">Cadeiras</th></tr>`
+      : `<tr><th>Partido ou federação</th><th class="n">Votos projetados</th><th class="n">% dos válidos</th><th class="n">Cadeiras</th></tr>`;
+    const dist = Object.keys(p.votos).map(k => [k, p.votos[k], p.s[k] || 0]).sort((a, b) => b[1] - a[1]);
+    const dif = (a, b) => a === b ? `${b}` : `<b>${b}</b> <small>(${b > a ? "+" : ""}${b - a})</small>`;
+    $("vt-dist").innerHTML = dist.filter(d => d[1] >= 1 || d[0] === chave).map(([k, v, s]) => `<tr class="${k === chave ? "mine" : ""}">
+      <td>${k}</td><td class="n">${fmtN(v)}</td>${com ? "" : `<td class="n">${fmtP(v / p.V)}</td>`}<td class="n">${s}</td>` +
+      (com ? `<td class="n">${fmtN(p.votosCom[k])}</td><td class="n">${dif(s, p.sCom[k] || 0)}</td>` : "") + `</tr>`).join("");
+    const perde = com ? Object.keys(p.s).filter(k => (p.sCom[k] || 0) < (p.s[k] || 0)) : [];
+    $("vt-distnota").innerHTML = `Cenário provável, com ${fmtN(p.V)} votos válidos e quociente eleitoral de ${fmtN(p.QE)}.` +
+      (com ? ` Repetindo 2024, ${chave} soma ${fmtN(p.vProj)} votos e não elege ninguém` +
+        (viaSobra && p.vProj < 0.8 * p.QE ? ` (fica abaixo de ${fmtN(minLegal(0.8 * p.QE))}, os 80% do quociente que dão direito a disputar as sobras)` : "") +
+        `. Com <b>${fmtN(p.vch)}</b> votos, contando os seus, elege 1` +
+        (perde.length ? ` e tira a vaga ${perde.length > 1 ? "de " + perde.join(", ") : "do " + perde[0]}` : "") +
+        `. ${fmtN(p.vch)} é o mínimo exato: com menos votos a vaga volta para quem a tinha. Os votos a mais do partido saem dos demais, na proporção de cada um; o total de válidos não muda.` : "");
+    marcarRolagem();
+  }
+
+  // aviso de rolagem lateral nas tabelas que não cabem na largura da tela
+  function marcarRolagem() {
+    document.querySelectorAll(".tablebox").forEach(b => {
+      let h = b.previousElementSibling;
+      if (!h || !h.classList.contains("swipe")) {
+        h = document.createElement("p");
+        h.className = "hint swipe";
+        h.textContent = "Deslize a tabela para o lado para ver todas as colunas →";
+        b.before(h);
+      }
+      h.hidden = !b.offsetParent || b.scrollWidth <= b.clientWidth + 2;
+    });
+  }
+  window.addEventListener("resize", marcarRolagem);
+  document.querySelectorAll("details").forEach(d => d.addEventListener("toggle", marcarRolagem));
+
+  // ------------------------------------------------------------ aba "Entenda a eleição"
+  let ED = window.EDUCA;
+  if (!ED) {
+    try { ED = await (await fetch("educa.json")).json(); } catch (e) { ED = null; }
+  }
+  const fmtD = (x, d = 2) => x.toLocaleString("pt-BR", { maximumFractionDigits: d, minimumFractionDigits: d });
+  const plural = (n, um, varios) => `${fmtN(n)} ${n === 1 ? um : varios}`;
+  const lista = arr => arr.length <= 1 ? arr.join("") : arr.slice(0, -1).join(", ") + " e " + arr[arr.length - 1];
+  let eduMun = null;
+
+  function calcEdu() {
+    if (!ED) { $("e-mun").textContent = "Arquivo educa.json não encontrado."; return; }
+    const m = munByName.get(norm($("emun").value));
+    if (!m || !ED.municipios[m.cod]) { $("e-mun").textContent = "Escolha um município da lista"; return; }
+    const d = ED.municipios[m.cod], QE = d.qe, chs = d.chapas, S = ED.estado;
+    if (eduMun !== m.cod) {                          // preenche as chapas do município e pré-seleciona a do simulador
+      eduMun = m.cod;
+      const sel = $("echapa");
+      sel.innerHTML = "";
+      sel.add(new Option("Nenhuma", ""));
+      [...chs].sort((a, b) => a[0].localeCompare(b[0], "pt-BR")).forEach(c => sel.add(new Option(c[0], c[0])));
+      const p = $("partido").value;
+      const pref = VT && p && p !== "__outro" ? chapaDe(p, $("fed").checked) : "";
+      sel.value = chs.some(c => c[0] === pref) ? pref : "";
+    }
+    const cs = chs.find(c => c[0] === $("echapa").value);
+    const nome = m.nome;
+    const qpTot = chs.reduce((a, c) => a + c[4], 0), sobTot = chs.reduce((a, c) => a + c[5], 0);
+    const semEleito = chs.filter(c => c[4] + c[5] === 0);
+    const candSem = semEleito.reduce((a, c) => a + c[3], 0);
+
+    // resumo
+    $("e-mun").textContent = nome;
+    $("e-n").textContent = fmtN(d.n);
+    $("e-el").textContent = fmtN(d.eleitos);
+    $("e-ellab").textContent = `eleitos (${fmtP(d.eleitos / d.n)} dos candidatos)`;
+    $("e-chz").textContent = `${semEleito.length} de ${chs.length}`;
+    $("e-chzlab").textContent = `partidos e federações que não elegeram ninguém (com ${plural(candSem, "candidato", "candidatos")})`;
+    $("e-acima").textContent = fmtN(d.acima_nao_eleitos);
+
+    // passo a passo
+    $("e-conta-t").textContent = `A conta, passo a passo, em ${nome} (2024)`;
+    $("e-p1").innerHTML = `Em 2024, ${fmtN(d.comp)} eleitores foram votar em ${nome}. Os votos em branco (${fmtN(d.br)}) e os nulos (${fmtN(d.nul)}) não entram na conta. ` +
+      `Sobram os <b>votos válidos</b>: <span class="conta">${fmtN(d.val)}</span>. Eles incluem os votos dados a candidatos e os ${fmtN(d.leg)} votos dados só ao número do partido (voto de legenda).`;
+    $("e-p2").innerHTML = `Os votos válidos são divididos pelo número de cadeiras da Câmara: <span class="conta">${fmtN(d.val)} ÷ ${d.cad} = ${fmtD(d.val / d.cad, 1)}</span>, ` +
+      `que vira <b>${fmtN(QE)}</b> (fração até 0,5 é desprezada; acima disso, arredonda para cima). Esse é o <b>quociente eleitoral</b>: em ${nome}, cada cadeira custou cerca de ${fmtN(QE)} votos <b>somados por todo o partido</b>.`;
+    const ex = chs[0];
+    const cortadas = chs.filter(c => c[4] < Math.floor(c[1] / QE));
+    $("e-p3").innerHTML = `Os votos de cada partido (ou federação) são divididos pelo quociente eleitoral, e a parte inteira é o número de cadeiras dele. ` +
+      `Exemplo: ${ex[0]} somou ${fmtN(ex[1])} votos; <span class="conta">${fmtN(ex[1])} ÷ ${fmtN(QE)} = ${fmtD(ex[1] / QE)}</span> → ${plural(Math.floor(ex[1] / QE), "cadeira", "cadeiras")}. ` +
+      `Partido com menos de ${fmtN(QE)} votos não ganha cadeira nesta etapa. Em ${nome}, ${qpTot} das ${d.cad} cadeiras foram distribuídas assim.` +
+      (cortadas.length ? ` ${lista(cortadas.map(c => c[0]))} teria direito a mais cadeiras, mas não tinha candidatos suficientes com a votação mínima de 10% do quociente.` : "");
+    const aptas = chs.filter(c => c[1] >= 0.8 * QE).map(c => c[0]);
+    const ganhou = chs.filter(c => c[5] > 0);
+    const foraDas80 = ganhou.filter(c => c[1] < 0.8 * QE).map(c => c[0]);
+    $("e-p4").innerHTML = sobTot === 0
+      ? `Neste município todas as cadeiras foram preenchidas na etapa anterior; não houve sobras.`
+      : `${sobTot === 1 ? "Sobrou" : "Sobraram"} ${plural(sobTot, "cadeira", "cadeiras")}. Podem disputá-las os partidos com pelo menos 80% do quociente (<b>${fmtN(minLegal(0.8 * QE))}</b> votos), que em 2024 foram ${aptas.length ? lista(aptas) : "nenhum"}, ` +
+        `e, dentro deles, só candidatos com pelo menos 20% do quociente (${fmtN(minLegal(0.2 * QE))} votos). Cada sobra vai para o partido com a <b>maior média</b>: votos do partido ÷ (cadeiras que ele já tem + 1), e a conta se repete até preencher todas. ` +
+        `Resultado: ${lista(ganhou.map(c => `${c[0]} (${c[5]})`))}.` +
+        (foraDas80.length ? ` Quando não há mais partido e candidato que cumpram essas exigências, todos os partidos passam a disputar as cadeiras restantes (decisão do STF de 2024); foi assim que ${lista(foraDas80)} ganhou cadeira.` : "");
+    const chMenor = chs.find(c => c[7] === d.menor_eleito);
+    $("e-p5").innerHTML = `As cadeiras de cada partido vão para os candidatos <b>mais votados dele</b>, desde que tenham pelo menos 10% do quociente (${fmtN(minLegal(0.1 * QE))} votos) ou, nas sobras, 20% (${fmtN(minLegal(0.2 * QE))}). Os demais viram suplentes, na ordem de votação. ` +
+      `Por isso o último eleito de um partido pode ter menos votos que um não eleito de outro: o eleito menos votado de ${nome} teve <b>${fmtN(d.menor_eleito)}</b> votos` +
+      (d.acima_nao_eleitos ? `, e ${plural(d.acima_nao_eleitos, "candidato teve", "candidatos tiveram")} mais votos do que isso e não se ${d.acima_nao_eleitos === 1 ? "elegeu" : "elegeram"} (o maior deles com ${fmtN(d.maior_nao_eleito)}).` : `; em 2024 ninguém com mais votos que ele ficou de fora.`);
+
+    $("e-tb").innerHTML = chs.map(c => {
+      const z = v => v ? `<td class="n">${v}</td>` : `<td class="n zero">0</td>`;
+      return `<tr class="${cs && c[0] === cs[0] ? "mine sel" : ""}"><td>${c[0]}</td><td class="n">${fmtN(c[1])}</td><td class="n">${fmtN(c[2])}</td><td class="n">${c[3]}</td>
+        <td class="n">${fmtD(c[1] / QE)}</td>${z(c[4])}${z(c[5])}<td class="n">${fmtN(c[6])}</td>
+        <td class="n">${c[7] != null ? fmtN(c[7]) : "—"}</td><td class="n">${c[8] != null ? fmtN(c[8]) : "—"}</td></tr>`;
+    }).join("");
+
+    // distribuição dos candidatos por faixa de votos
+    const lim = ED.faixas.map(f => Math.ceil(f * d.menor_eleito));
+    const rot = [`menos de ${fmtN(lim[0])} votos`, `${fmtN(lim[0])} a ${fmtN(lim[1] - 1)}`, `${fmtN(lim[1])} a ${fmtN(lim[2] - 1)}`,
+      `${fmtN(lim[2])} a ${fmtN(lim[3] - 1)}`, `${fmtN(lim[3])} votos ou mais`];
+    const mx = Math.max(...d.hist.map(([a, b]) => a + b), 1);
+    $("e-hist").innerHTML = d.hist.map(([ne, el], i) => `<div class="hrow"><div>${rot[i]}</div>
+      <div class="hbar" role="img" aria-label="${ne + el} candidatos, ${el} eleitos"><i class="el" style="width:${el / mx * 100}%"></i><i class="ne" style="width:${ne / mx * 100}%"></i></div>
+      <div class="q">${plural(ne + el, "candidato", "candidatos")} · ${el} ${el === 1 ? "eleito" : "eleitos"}</div></div>`).join("");
+    const abaixoMetade = d.hist.slice(0, 3).reduce((a, [x, y]) => a + x + y, 0);
+    $("e-hist-sub").textContent = `Os ${fmtN(d.n)} candidatos de ${nome} em 2024, agrupados pela votação em comparação com a do eleito menos votado (${fmtN(d.menor_eleito)} votos). ` +
+      `${fmtP(abaixoMetade / d.n)} deles tiveram menos da metade disso. Metade dos candidatos ficou com até ${fmtN(d.mediana)} votos.`;
+
+    // mitos
+    const P = arr => arr.filter(Boolean).map(x => x.startsWith("<") ? x : `<p>${x}</p>`).join("");
+    const top = chs.reduce((a, c) => c[6] > a[6] ? c : a, chs[0]);
+    const kTop = top[4] + top[5];
+    const mediaCand = chs.reduce((a, c) => a + c[3], 0) / chs.length;
+    const ANOS = ED.anos || [], SER = d.serie || [];
+    const anosVot = ANOS.map((a, i) => [a, SER[i]]).filter(([, s]) => s && s[4] != null);
+    const minAno = anosVot.reduce((a, r) => (!a || r[1][4] < a[1][4]) ? r : a, null);
+    const tabSerie = anosVot.length ? `<table class="serie"><thead><tr><th>Eleição</th><th>Cadeiras</th><th>Eleito menos votado</th><th>Quociente eleitoral</th></tr></thead><tbody>` +
+      anosVot.map(([a, s]) => `<tr class="${minAno && a === minAno[0] ? "min" : ""}"><td>${a}</td><td>${s[0]}</td><td>${fmtN(s[4])} votos</td><td>${s[5] != null ? fmtN(s[5]) + " votos" : "sem dado*"}</td></tr>`).join("") +
+      `</tbody></table>` : "";
+    const chNao = d.acima_nao_eleitos ? chs.find(c => c[8] === d.maior_nao_eleito) : null;
+    const limite = d.cad + 1, minSexo = Math.ceil(0.3 * limite);
+    const cheias = chs.filter(c => c[3] >= limite).length;
+    const anosFem = ANOS.map((a, i) => [a, SER[i]]).filter(([, s]) => s);
+    const fc = anosFem.reduce((a, [, s]) => a + s[2], 0), fe = anosFem.reduce((a, [, s]) => a + s[3], 0);
+    const FS = S.fem_serie, fs0 = FS && FS[0], fs1 = FS && FS[FS.length - 1];
+    const mitos = [
+      ["meia", "Meia-verdade", "Com poucos votos dá para se eleger.", P([
+        `<b>Raramente, e depende do partido.</b> O eleito menos votado de ${nome} em 2024 teve <b>${fmtN(d.menor_eleito)}</b> votos, ${fmtP(d.menor_eleito / d.val)} dos válidos.` +
+        (chMenor ? ` Ele só entrou porque o partido dele (${chMenor[0]}) somou ${fmtN(chMenor[1])} votos. Quem se elege com poucos votos é carregado pelos votos dos colegas de partido.` : "") +
+        ` Metade dos candidatos teve até ${fmtN(d.mediana)} votos, e ${fmtP(d.abaixo_10qe / d.n)} não chegaram nem ao mínimo individual de ${fmtN(minLegal(0.1 * QE))} votos (10% do quociente).`,
+        minAno ? `E não foi só em 2024: <b>desde ${anosVot[0][0]}, o eleito menos votado de ${nome} nunca teve menos de ${fmtN(minAno[1][4])} votos</b> (em ${minAno[0]}).` : "",
+        tabSerie,
+        anosVot.length ? `<p class="nota">Até 2016 os partidos podiam se coligar, e a coligação somava os votos de vários partidos; desde 2020 isso é proibido para vereador. * O quociente aparece a partir de 2016 porque os arquivos de votos válidos usados no app começam nesse ano.</p>` : "",
+      ])],
+      ["mito-t", "Mito", "Quem tem mais votos que o último eleito está garantido.", P([
+        `<b>Não.</b> A eleição de vereador não elege simplesmente os ${d.cad} mais votados da cidade. Ela acontece em duas etapas:`,
+        `<ol><li>primeiro, cada partido (ou federação) ganha cadeiras de acordo com a <b>soma</b> dos votos de todos os seus candidatos e da legenda;</li>` +
+        `<li>depois, as cadeiras de cada partido vão para os mais votados <b>daquele partido</b>.</li></ol>`,
+        `Por isso, um candidato bem votado num partido fraco pode ficar de fora, enquanto outro com menos votos, num partido forte, entra.`,
+        d.acima_nao_eleitos
+          ? `Em ${nome}, em 2024, o eleito menos votado teve ${fmtN(d.menor_eleito)} votos, e ${plural(d.acima_nao_eleitos, "candidato teve", "candidatos tiveram")} mais do que isso e não se ${d.acima_nao_eleitos === 1 ? "elegeu" : "elegeram"}` +
+            (chNao ? `. O mais votado entre eles teve ${fmtN(d.maior_nao_eleito)} votos, em ${chNao[0]}${[", que não ganhou nenhuma cadeira.", ", que ganhou só 1 cadeira, ocupada por um colega mais votado."][chNao[4] + chNao[5]] || `, que ganhou ${chNao[4] + chNao[5]} cadeiras, ocupadas por colegas mais votados.`}` : ".")
+          : `Em ${nome} isso não aconteceu em 2024, mas em Minas Gerais ${fmtN(S.acima_nao_eleitos)} candidatos, em ${fmtN(S.mun_com_acima)} municípios, tiveram mais votos que o último eleito da cidade e ficaram de fora.`,
+      ])],
+      ["mito-t", "Mito", "Todo partido que lança candidatos elege alguém.", P([
+        `<b>Não.</b> Para ganhar cadeira na primeira etapa, o partido precisa somar pelo menos um quociente eleitoral (<b>${fmtN(QE)}</b> votos em ${nome}). ` +
+        `Abaixo disso, só disputa as cadeiras que sobram se chegar a 80% do quociente (${fmtN(minLegal(0.8 * QE))} votos), e ainda concorre com os partidos maiores pela maior média. ` +
+        `O partido que não chega lá termina sem ninguém eleito, por mais que seus candidatos tenham trabalhado: os votos dele não passam para outro partido.`,
+        semEleito.length
+          ? `Em ${nome}, em 2024, ${semEleito.length} de ${chs.length} partidos e federações não elegeram ninguém (${lista(semEleito.map(c => c[0]))}), somando ${plural(candSem, "candidato", "candidatos")}.`
+          : `Em ${nome}, em 2024, todos os ${chs.length} partidos e federações elegeram alguém. Mas isso nem sempre acontece:`,
+        `Em Minas Gerais, ${fmtN(S.chapas_sem_eleito)} de ${fmtN(S.chapas)} partidos e federações (${fmtP(S.chapas_sem_eleito / S.chapas)}) não elegeram ninguém em 2024. Eles tinham ${fmtN(S.cand_chapas_sem_eleito)} candidatos.`,
+      ])],
+      ["meia", "Meia-verdade", "O puxador de votos vai eleger o partido todo.", P([
+        `<b>Em parte.</b> O puxador ajuda o partido, mas não elege ninguém sozinho. Funciona assim:`,
+        `<ol><li>os votos dele se somam aos dos colegas e aos de legenda;</li><li>o partido ganha uma cadeira a cada quociente (${fmtN(QE)} votos em ${nome});</li>` +
+        `<li>as cadeiras vão, pela ordem, para os mais votados do partido, desde que cada um tenha pelo menos 10% do quociente (${fmtN(minLegal(0.1 * QE))} votos).</li></ol>`,
+        `Em ${nome}, o mais votado de 2024 teve ${fmtN(top[6])} votos, em ${top[0]}. Isso equivale a ${fmtD(top[6] / QE)} ${top[6] >= QE ? "quocientes" : "de um quociente"}` +
+        (top[6] >= QE ? `: ele garante a própria cadeira, e o que passa disso ajuda os colegas.` : `: sozinho, ele não garantiria nem a própria cadeira.`) +
+        ` O partido somou ${fmtN(top[1])} votos e ${kTop ? `elegeu ${kTop}: ${kTop === 1 ? "o mais votado dele" : "os " + kTop + " mais votados dele"}` + (top[7] != null ? ` (o último com ${fmtN(top[7])} votos)` : "") : "não elegeu ninguém"}.` +
+        (top[8] != null ? ` O próximo da fila, com ${fmtN(top[8])} votos, ficou de fora. Quem está no fim da lista não é "puxado".` : ""),
+      ])],
+      ["mito-t", "Mito", "Voto só no número do partido não serve para nada.", P([
+        `<b>Não.</b> Em ${nome}, ${fmtN(d.leg)} votos (${fmtP(d.leg / d.val)} dos válidos) foram dados só à legenda em 2024. Eles entram na soma do partido e ajudam a conquistar cadeiras, mas não ajudam nenhum candidato a subir na fila dentro do partido.`,
+      ])],
+      ["meia", "Meia-verdade", "Lista cheia de candidatos é bom para todo mundo.", P([
+        `<b>Em parte.</b> A lei limita quantos candidatos cada partido ou federação pode lançar: no máximo o número de cadeiras <b>mais 1</b> (Lei 14.211/2021). ` +
+        `Em ${nome}, com ${d.cad} cadeiras, são até <b>${limite} candidatos por partido</b>, e a federação conta como um partido só. ` +
+        `Cada partido também precisa ter pelo menos 30% de mulheres: uma lista completa de ${limite} precisa de no mínimo ${plural(minSexo, "candidata", "candidatas")}.`,
+        `Mais candidatos costumam somar mais votos para o partido, o que ajuda a ganhar cadeiras. Mas também há mais gente disputando as mesmas cadeiras dentro dela: quem entra num partido com nomes fortes pode ajudar a eleger os outros e ficar de fora.`,
+        `Em ${nome}, em 2024, ${cheias} de ${chs.length} partidos e federações lançaram o máximo permitido. Em média, eles lançaram ${fmtD(mediaCand, 1)} candidatos e elegeram ${fmtD(d.eleitos / chs.length, 1)}.`,
+      ])],
+      ["mito-t", "Mito", "Candidata mulher é só para completar a cota.", P([
+        `<b>Não.</b> A lei exige pelo menos 30% de candidaturas de cada sexo em cada partido, e pelo menos 30% do fundo eleitoral deve ir para campanhas de mulheres. ` +
+        `Lançar candidatas sem campanha de verdade, só para cumprir a cota, é fraude: a Justiça Eleitoral pode cassar a lista inteira do partido, inclusive os eleitos, e anular todos os votos dela (Súmula 73 do TSE).`,
+        SER[SER.length - 1] ? `Em ${nome}, ${["nenhuma mulher se elegeu", "1 mulher se elegeu"][SER[SER.length - 1][3]] || SER[SER.length - 1][3] + " mulheres se elegeram"} em 2024, entre ${SER[SER.length - 1][2]} candidatas.` : "",
+        anosFem.length ? `De ${anosFem[0][0]} a 2024, ${nome} teve <b>${fmtN(fc)} candidatas e ${plural(fe, "eleita", "eleitas")}</b> em ${anosFem.length} eleições. ` +
+          `Vereadoras eleitas / total de cadeiras em cada eleição: ${anosFem.map(([a, s]) => `${a}: ${s[3]}/${s[0]}`).join(" · ")}.` : "",
+        fs0 ? `Em Minas Gerais, as mulheres eram ${fmtP(fs0[1] / fs0[2])} dos vereadores eleitos em ${ANOS[0]} (${fmtN(fs0[1])} de ${fmtN(fs0[2])}) e ${fmtP(fs1[1] / fs1[2])} em ${ANOS[ANOS.length - 1]} (${fmtN(fs1[1])} de ${fmtN(fs1[2])}).` : "",
+      ])],
+      ["mito-t", "Mito", "Por causa da cláusula de barreira, meu partido não pode eleger vereador.", P([
+        `<b>Não.</b> A cláusula de barreira vale para os partidos no país inteiro e é medida pelos votos para deputado federal. Quem não a cumpre perde acesso ao fundo partidário e ao tempo de rádio e TV, mas pode continuar elegendo vereadores. ` +
+        `Na eleição municipal valem outras exigências: o quociente eleitoral, os 80% do quociente para disputar as sobras e o mínimo individual de 10% ou 20%.`,
+      ])],
+    ];
+    const rv = RV && RV.mun[m.cod];
+    if (rv) {
+      const [e0, tent, reel, , e1] = rv.p[rv.p.length - 1], g = RV.mg[RV.mg.length - 1];
+      const [b1, l1] = barraRenov(partesSaida(rv.p[rv.p.length - 1])), [b2, l2] = barraRenov(partesCamara(rv.p[rv.p.length - 1]));
+      mitos.push(["dado-t", "Os dados", "A Câmara se renova muito?", P([
+        `<b>Dos ${e0} vereadores eleitos em 2020 em ${nome}, ${tent} tentaram de novo em 2024 e ${reel} ${reel === 1 ? "conseguiu" : "conseguiram"}.</b>`,
+        `<div class="rbar">${b1}</div><div class="rleg">${l1}</div>`,
+        `<b>A Câmara eleita em 2024 (${e1} vereadores):</b>`,
+        `<div class="rbar">${b2}</div><div class="rleg">${l2}</div>`,
+        `<b>${e1 - reel} de ${e1} (${fmtP((e1 - reel) / e1)}) não estavam na Câmara eleita em 2020.</b> Em Minas Gerais, essa renovação foi de ${fmtP((g[4] - g[2]) / g[4])}. ` +
+        `Renovação não é só gente nova: parte dela é quem já foi vereador e voltou.`,
+        `<p><a href="#camara" data-aba="cam">Ver os nomes e como foi desde 2000 →</a></p>`,
+      ])]);
+    }
+    $("e-mitos").innerHTML = mitos.map(([cl, t, frase, html]) => `<div class="mito"><span class="tag ${cl}">${t}</span><p class="m">${frase}</p>${html}</div>`).join("");
+
+    // perguntas ao partido
+    $("e-perg-sub").textContent = cs ? `Ao lado de cada pergunta, o que os dados de 2024 mostram para ${cs[0]} em ${nome}.`
+      : `Escolha um partido ou federação no alto da página para ver, ao lado de cada pergunta, os dados dele em 2024.`;
+    const dado = t => cs ? `<span class="dado">${t}</span>` : "";
+    const elCs = cs ? cs[4] + cs[5] : 0;
+    const perg = [
+      ["Quantos votos o partido teve na última eleição e quantos vereadores elegeu?",
+        cs && `${cs[0]} em 2024: ${fmtN(cs[1])} votos (${fmtD(cs[1] / QE)} quocientes) e ${plural(elCs, "eleito", "eleitos")}.`],
+      ["Quantos votos o partido espera somar? Dá para chegar ao quociente eleitoral?",
+        cs && `Quociente de 2024: ${fmtN(QE)} votos por cadeira. Para disputar as sobras, o partido precisava de ${fmtN(minLegal(0.8 * QE))}.`],
+      ["Com quantos votos ficou o último eleito do partido?",
+        cs && (cs[7] != null ? `O último eleito do partido teve ${fmtN(cs[7])} votos.` : `O partido não elegeu ninguém; o mais votado dele teve ${fmtN(cs[6])} votos.`)],
+      ["Quem são os candidatos mais fortes do partido? Eu estou entre eles?",
+        cs && `Se o partido eleger ${Math.max(elCs, 1)}, você precisa ficar entre os ${Math.max(elCs, 1)} mais votados dele. O mais votado teve ${fmtN(cs[6])} votos.`],
+      ["Quantos candidatos o partido vai lançar?",
+        cs && `Em 2024 lançou ${cs[3]}, para ${d.cad} cadeiras (o limite legal é ${d.cad + 1}).`],
+      ["Quanto do fundo eleitoral e do material de campanha vai para a minha candidatura? Isso pode ficar por escrito?", null],
+      ["O partido quer que eu me eleja ou que eu ajude a somar votos para eleger outros?",
+        cs && "Somar votos para o partido é legítimo, mas você precisa saber qual é o seu papel antes de investir tempo e dinheiro."],
+      ["Para candidatas: qual será o apoio real à campanha?",
+        cs && "Candidatura só para cumprir a cota é fraude e pode cassar a lista inteira do partido."],
+    ];
+    $("e-perg").innerHTML = perg.map(([q, t]) => `<li>${q}${t ? dado(t) : ""}</li>`).join("") +
+      `<li>Quantos votos <b>eu</b> precisaria? <span class="dado">Use a aba <a href="#" data-aba="sim">Perfil e votos</a> para estimar com o seu perfil e o seu partido.</span></li>`;
+    marcarRolagem();
+  }
+
+  const GLOSSARIO = [
+    ["Votos válidos", "Votos dados a candidatos (votos nominais) mais os votos dados só ao número do partido (votos de legenda). Brancos e nulos não são válidos e não entram em nenhuma conta."],
+    ["Voto de legenda", "Voto no número do partido, sem escolher candidato. Conta para o partido conquistar cadeiras, mas não muda a ordem dos candidatos dentro dele."],
+    ["Partido ou federação", "Na eleição de vereador, cada partido disputa com a sua própria lista de candidatos; desde 2020 é proibido fazer coligação. Partidos federados disputam como se fossem um só, com uma única lista. Neste app, “partido” inclui a federação."],
+    ["Federação", "União de partidos que funciona como um só partido por pelo menos 4 anos, em todo o país. Na eleição de vereador, a federação tem uma única lista de candidatos (Lei 14.208/2021)."],
+    ["Quociente eleitoral", "Votos válidos ÷ número de cadeiras, arredondado (fração acima de 0,5 sobe). É o “preço” de uma cadeira em votos somados pelo partido (Código Eleitoral, art. 106)."],
+    ["Quociente partidário", "Votos do partido ÷ quociente eleitoral, sem a parte fracionária. É o número de cadeiras que o partido ganha na primeira etapa (art. 107)."],
+    ["Sobras e maiores médias", "Cadeiras que restam depois do quociente partidário. Vão, uma a uma, para o partido com a maior média (votos ÷ cadeiras já obtidas + 1), entre os partidos com pelo menos 80% do quociente e candidatos com pelo menos 20% dele (art. 109, com a Lei 14.211/2021). Sem ninguém que cumpra essas exigências, todos os partidos disputam as restantes (STF, 2024)."],
+    ["Votação mínima individual", "Para ocupar uma cadeira do partido, o candidato precisa de pelo menos 10% do quociente eleitoral; nas sobras, 20%. Quem é o mais votado do partido mas não alcança esse mínimo não leva a cadeira (art. 108)."],
+    ["Suplente", "Candidato não eleito de um partido. Assume se um eleito do mesmo partido deixar o cargo, na ordem de votação (art. 112)."],
+    ["Limite de candidatos", "Cada partido ou federação pode lançar até o número de cadeiras + 1 (Lei 9.504/1997, art. 10, com a Lei 14.211/2021)."],
+    ["Cota de gênero", "Cada partido deve ter no mínimo 30% e no máximo 70% de candidaturas de cada sexo (Lei 9.504/1997, art. 10, § 3º). Candidaturas de fachada para cumprir a cota são fraude e podem levar à cassação de toda a lista do partido (Súmula 73 do TSE)."],
+    ["Fundo eleitoral", "Dinheiro público para as campanhas, repassado aos partidos. Cada partido define a divisão entre candidatos, mas deve destinar no mínimo 30% às campanhas de mulheres (Emenda Constitucional 117/2022) e também uma parte às candidaturas de pessoas negras. Ninguém é obrigado a receber valor fixo: por isso vale perguntar antes."],
+    ["Cláusula de barreira (de desempenho)", "Exigência nacional para os partidos, medida pela votação para deputado federal (Emenda Constitucional 97/2017). Quem não cumpre perde o acesso ao fundo partidário e ao tempo de rádio e TV, mas não é impedido de eleger vereadores. Não confunda com os 80% do quociente e os mínimos de 10% e 20%, que são as exigências da eleição municipal."],
+  ];
+  $("e-glos").innerHTML = GLOSSARIO.map(([t, d]) => `<details><summary>${t}</summary><p>${d}</p></details>`).join("");
+
+  // ------------------------------------------------------------ aba "Mapa dos votos"
+  // Dados: mapa/<cod>.js (por partido) e mapa/cand/<cod>.js (por candidato), gerados por build_mapa.py
+  // e carregados sob demanda. Os vetores de votos seguem a ordem de "locais" do arquivo do município.
+  // Mapa: Leaflet + leaflet.heat (CDN) e fundo do OpenStreetMap; sem internet, mostra só a tabela.
+  // Só esta aba mostra nomes de candidatos (nome de urna, dado público do TSE).
+  const MP = { met: "abs", zoom: "cidade", cod: null, chapa: null, cand: null, mapa: null, heat: null, pontos: null, bCidade: null, bTodos: null };
+  const MP_GRAD = { 0.15: "#d9f0ea", 0.35: "#9fd8c9", 0.55: "#4fb59c", 0.75: "#1f8a74", 1.0: "#08443a" };
+  const FONTE_COORD = { tse: "posição do cadastro do TSE", manual: "posição corrigida manualmente", endereco: "posição corrigida pelo endereço (OpenStreetMap)",
+    nome: "posição corrigida pelo nome do local (OpenStreetMap)", cep: "posição corrigida pelo CEP (OpenStreetMap)",
+    distrito: "posição aproximada (distrito ou localidade)", sede: "posição aproximada (sede do município)", centro: "posição aproximada (centro do município)" };
+  const APROX = new Set(["distrito", "sede", "centro"]);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const cargaScript = src => new Promise((ok, falha) => {
+    const s = document.createElement("script"); s.src = src; s.charset = "utf-8"; s.onload = ok; s.onerror = falha; document.head.appendChild(s);
+  });
+  let leafletPromise = null;
+  function carregarLeaflet() {
+    if (window.L && L.heatLayer) return Promise.resolve(true);
+    if (!leafletPromise) {
+      const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"; document.head.appendChild(css);
+      leafletPromise = cargaScript("https://unpkg.com/leaflet@1.9.4/dist/leaflet.js")
+        .then(() => cargaScript("https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js")).then(() => true).catch(() => false);
+    }
+    return leafletPromise;
+  }
+  async function dadosMun(cod) {
+    if (window.MAPA && window.MAPA[cod]) return window.MAPA[cod];
+    try { await cargaScript(`mapa/${cod}.js`); } catch (e) { return null; }
+    return window.MAPA && window.MAPA[cod];
+  }
+  async function candMun(cod) {
+    if (window.MAPA_CAND && window.MAPA_CAND[cod]) return window.MAPA_CAND[cod];
+    try { await cargaScript(`mapa/cand/${cod}.js`); } catch (e) { return null; }
+    return window.MAPA_CAND && window.MAPA_CAND[cod];
+  }
+  const SIT = s => ({ "ELEITO POR QP": "eleito por QP", "ELEITO POR MÉDIA": "eleito por média", "SUPLENTE": "suplente", "NÃO ELEITO": "não eleito" })[s] || (s || "").toLowerCase();
+  function chapasMapa(d) {           // agrega partidos em chapas (federação, se marcada no simulador)
+    const fed = $("fed").checked && VT, out = {};
+    for (const [p, v] of Object.entries(d.partidos)) {
+      const c = fed ? chapaDe(p, true) : p;
+      const o = out[c] ||= d.locais.map(() => 0);
+      v.forEach((x, i) => o[i] += x);
+    }
+    return out;
+  }
+  let mpPedido = 0;   // descarta resultados de chamadas antigas (ex.: arquivo grande que termina de carregar depois)
+  async function calcMapa() {
+    const pedido = ++mpPedido;
+    const m = munByName.get(norm($("mmun").value));
+    if (!m) { $("mp-mun").textContent = "Escolha um município da lista"; return; }
+    const d = await dadosMun(m.cod);
+    if (pedido !== mpPedido) return;
+    if (!d) { $("mp-mun").textContent = `${m.nome}: dados do mapa não encontrados (pasta mapa/).`; return; }
+    const chs = chapasMapa(d);
+    const tot = c => c === "" ? d.validos : chs[c];
+    const sel = $("mchapa");
+    if (MP.cod !== m.cod || sel.dataset.fed !== String($("fed").checked)) {
+      const ord = Object.keys(chs).sort((a, b) => chs[b].reduce((s, x) => s + x, 0) - chs[a].reduce((s, x) => s + x, 0));
+      sel.innerHTML = "";
+      sel.add(new Option("Todos os votos válidos", ""));
+      ord.forEach(c => sel.add(new Option(`${c} (${fmtN(chs[c].reduce((s, x) => s + x, 0))} votos)`, c)));
+      sel.dataset.fed = String($("fed").checked);
+      const pref = MP.chapa ?? (VT ? chapaDe($("partido").value, $("fed").checked) : $("partido").value);
+      sel.value = ord.includes(pref) ? pref : "";
+    }
+    MP.chapa = sel.value;
+    $("mp-fedhint").textContent = $("fed").checked ? "Federações de 2024 contadas como um só partido (opção da aba Perfil e votos)." : "";
+    // candidatos do partido escolhido (ou de todos), em ordem de votos
+    const dc = await candMun(m.cod);
+    if (pedido !== mpPedido) return;
+    const fedOn = $("fed").checked && VT;
+    const lista = (dc ? dc.candidatos : []).filter(c => !MP.chapa || (fedOn ? chapaDe(c.partido, true) : c.partido) === MP.chapa);
+    const csel = $("mcand"), chaveLista = `${m.cod}|${MP.chapa}|${$("fed").checked}`;
+    if (csel.dataset.k !== chaveLista) {
+      csel.innerHTML = "";
+      csel.add(new Option(dc ? (MP.chapa ? `Todos de ${MP.chapa}` : "Nenhum (todos os votos válidos)") : "Lista de candidatos indisponível", ""));
+      lista.forEach(c => csel.add(new Option(`${c.nome} · ${c.nr}${MP.chapa ? "" : " · " + c.partido} · ${fmtN(c.total)} votos · ${SIT(c.situacao)}${c.valido ? "" : " (votos anulados)"}`, String(c.nr))));
+      csel.dataset.k = chaveLista;
+      csel.value = lista.some(c => String(c.nr) === MP.cand) ? MP.cand : "";
+    }
+    MP.cand = csel.value || null;
+    const cand = MP.cand ? lista.find(c => String(c.nr) === MP.cand) : null;
+    const quem = cand ? `${cand.nome} (${cand.partido})` : MP.chapa;
+    const v = cand ? cand.v : tot(MP.chapa), V = d.validos;
+    const lin = d.locais.map((l, i) => ({ i, l, v: v[i], p: V[i] ? v[i] / V[i] : 0 }));
+    const val = r => MP.met === "abs" ? r.v : r.p;
+    const maxV = Math.max(...lin.map(val), 1e-9);
+    const somaV = v.reduce((s, x) => s + x, 0), somaT = V.reduce((s, x) => s + x, 0);
+    $("mp-mun").textContent = m.nome;
+    document.querySelectorAll(".mp-ano").forEach(e => e.textContent = d.ano);
+    $("mp-k1").textContent = fmtN(somaV);
+    $("mp-k1l").textContent = cand ? `votos de ${quem}, ${SIT(cand.situacao)}${cand.valido ? "" : " (votos anulados pelo TSE)"}`
+      : MP.chapa ? `votos de ${MP.chapa} (nominais + legenda)` : "votos válidos para vereador";
+    $("mp-k2").textContent = fmtP(somaT ? somaV / somaT : 0);
+    $("mp-k3").textContent = fmtN(d.locais.length);
+    $("mp-k4").textContent = fmtN(d.locais.reduce((s, l) => s + l[5], 0));
+    $("mp-min").textContent = MP.met === "abs" ? "0" : "0%";
+    $("mp-max").textContent = MP.met === "abs" ? fmtN(maxV) : fmtP(maxV);
+    $("mp-legdesc").textContent = MP.met === "abs" ? "Cor: votos no local (soma das seções)." : "Cor: participação nos votos válidos para vereador do local.";
+    const ordT = [...lin].sort((a, b) => MP.met === "abs" ? b.v - a.v : b.p - a.p);
+    $("mp-tb").innerHTML = ordT.map(r => `<tr data-i="${r.i}"><td>${esc(r.l[0])}${APROX.has(r.l[7]) ? " ◌" : ""}<small>${esc(r.l[1])} · ${fmtN(r.l[6])} seç. · ${fmtN(r.l[5])} aptos</small></td>
+      <td class="n">${fmtN(r.v)}</td><td class="n">${fmtP(r.p)}</td></tr>`).join("");
+    const corr = d.locais.filter(l => l[7] !== "tse").length, aprox = d.locais.filter(l => APROX.has(l[7])).length;
+    $("mp-nota").innerHTML = `Fonte: TSE, votação por seção e locais de votação de ${d.ano} (1º turno). O ponto é o local de votação, não o endereço do eleitor. Válidos = votos nominais + legenda (sem brancos e nulos). `
+      + `Coordenadas do TSE aceitas só quando caem dentro do limite do município (IBGE)${corr ? `; ${corr} local(is) reposicionado(s)${aprox ? `, ${aprox} em posição aproximada (◌)` : ""}` : ""}. Candidatos: nome de urna, número e situação no 1º turno, dados públicos do TSE.`;
+    // mapa
+    const ok = await carregarLeaflet();
+    if (pedido !== mpPedido) return;
+    const box = $("mp-mapa");
+    if (!ok) { box.innerHTML = `<div class="mp-msg">O mapa precisa de conexão com a internet. A tabela ao lado mostra os mesmos dados.</div>`; return; }
+    if (!MP.mapa) {
+      box.innerHTML = "";
+      MP.mapa = L.map(box, { scrollWheelZoom: false });
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, className: "mp-base",
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(MP.mapa);
+      MP.pontos = L.layerGroup().addTo(MP.mapa);
+    }
+    MP.mapa.invalidateSize();
+    if (MP.cod !== m.cod) {
+      MP.cod = m.cod;
+      const pts = d.locais.map(l => [l[3], l[4]]);
+      const med = a => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
+      const cLat = med(pts.map(p => p[0])), cLon = med(pts.map(p => p[1]));
+      const km = p => Math.hypot((p[0] - cLat) * 111, (p[1] - cLon) * 111 * Math.cos(cLat * Math.PI / 180));
+      MP.bTodos = L.latLngBounds(pts).pad(0.08);
+      const perto = pts.filter(p => km(p) < 4);
+      MP.bCidade = perto.length >= 2 ? L.latLngBounds(perto).pad(0.15) : MP.bTodos;
+      MP.mapa.fitBounds(MP.zoom === "todos" ? MP.bTodos : MP.bCidade, { maxZoom: 16 });
+    }
+    if (MP.heat) MP.mapa.removeLayer(MP.heat);
+    MP.heat = L.heatLayer(lin.filter(r => val(r) > 0).map(r => [r.l[3], r.l[4], val(r) / maxV]),
+      { radius: 34, blur: 26, max: 1, minOpacity: 0.3, gradient: MP_GRAD }).addTo(MP.mapa);
+    MP.pontos.clearLayers();
+    MP.marc = {};
+    for (const r of lin) {
+      const rad = 3 + 8 * Math.sqrt(val(r) / maxV), ap = APROX.has(r.l[7]);
+      const mk = L.circleMarker([r.l[3], r.l[4]], ap
+        ? { radius: rad, color: "#08443a", weight: 1.5, dashArray: "3 3", fillColor: "#ffffff", fillOpacity: 0.7 }
+        : { radius: rad, color: "#ffffff", weight: 1.5, fillColor: "#08443a", fillOpacity: 0.85 });
+      mk.bindTooltip(`<div class="mp-tt"><b>${esc(r.l[0])}</b><span>${esc(r.l[2])} · ${esc(r.l[1])}</span><br>${fmtN(r.l[6])} seções · ${fmtN(r.l[5])} eleitores aptos<br>`
+        + `<b>${fmtN(r.v)} votos · ${fmtP(r.p)} dos válidos</b><span>${FONTE_COORD[r.l[7]] || ""}</span></div>`, { direction: "top" });
+      MP.pontos.addLayer(mk);
+      MP.marc[r.i] = mk;
+    }
+  }
+  function segMapa(id, chave) {
+    $(id).querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      $(id).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      MP[chave] = b.dataset.v;
+      if (chave === "zoom" && MP.mapa) MP.mapa.fitBounds(MP.zoom === "todos" ? MP.bTodos : MP.bCidade, { maxZoom: 16 });
+      else calcMapa();
+    }));
+  }
+  segMapa("mp-met", "met");
+  segMapa("mp-zoom", "zoom");
+  $("mchapa").addEventListener("change", () => { MP.chapa = $("mchapa").value; MP.cand = null; calcMapa(); });
+  $("mcand").addEventListener("change", () => { MP.cand = $("mcand").value || null; calcMapa(); });
+  $("mmun").addEventListener("input", () => {
+    if (munByName.get(norm($("mmun").value))) { MP.chapa = null; MP.cand = null; calcMapa(); $("mun").value = $("mmun").value; calc(); }
+  });
+  $("mp-tb").addEventListener("click", e => {
+    const tr = e.target.closest("tr"); if (!tr || !MP.mapa || !MP.marc) return;
+    const mk = MP.marc[+tr.dataset.i]; if (!mk) return;
+    MP.mapa.setView(mk.getLatLng(), Math.max(MP.mapa.getZoom(), 15)); mk.openTooltip();
+    $("mp-mapa").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  // ---------- Quem volta à Câmara (renovacao.js) ----------
+  // par = [eleitos t, tentaram de novo, reeleitos, foram a prefeito/vice, eleitos t+1, voltaram|null, estreantes|null]
+  function partesSaida(p) {
+    const [e0, tent, reel, pv] = p;
+    return [["R", reel, "reeleitos"], ["P", tent - reel, "tentaram e perderam"], ["X", pv, "concorreram a prefeito ou vice"],
+      ["N", e0 - tent - pv, "não se candidataram"]];
+  }
+  function partesCamara(p) {
+    const [, , reel, , , volt, estr] = p;
+    return [["R", reel, "reeleitos"], ["V", volt, "voltaram depois de um tempo"], ["E", estr, "estreantes"]];
+  }
+  function barraRenov(partes) {
+    const ok = partes.filter(x => x[1] > 0);
+    return [ok.map(([c, n, rot]) => `<i class="c-${c}" style="flex:${n}" title="${rot}: ${fmtN(n)}"></i>`).join(""),
+      partes.map(([c, n, rot]) => `<span><i class="c-${c}"></i>${rot}: <b>${fmtN(n)}</b></span>`).join("")];
+  }
+  const escH = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const txReel = p => p[1] ? fmtP(p[2] / p[1]) : "—";
+  const txRenov = p => p[4] ? fmtP((p[4] - p[2]) / p[4]) : "—";
+  const SIT24 = { R: "Reeleito", V: "Voltou", E: "Estreante" };
+  const SIT20 = { R: "Reeleito", P: "Não se reelegeu", X: "Foi a prefeito/vice", N: "Não concorreu" };
+
+  function calcCam() {
+    if (!RV) { $("cam-mun").textContent = "Arquivo renovacao.js não encontrado."; return; }
+    const m = munByName.get(norm($("cmun").value));
+    if (!m || !RV.mun[m.cod]) { $("cam-mun").textContent = "Escolha um município da lista"; return; }
+    const r = RV.mun[m.cod], nome = m.nome, k = r.p.length - 1, p = r.p[k], g = RV.mg[k];
+    const rid = SR && SR.reg_de ? SR.reg_de[m.cod] : null, rg = rid ? RV.reg[rid] : null, rnome = rid ? SR.regioes[rid] : null;
+    const [e0, tent, reel, , e1] = p;
+    $("cam-mun").textContent = nome;
+    $("cam-f1").innerHTML = `Dos <b>${e0}</b> eleitos em 2020, <b>${tent}</b> tentaram de novo e <b>${reel}</b> ${reel === 1 ? "conseguiu" : "conseguiram"}.`;
+    $("cam-f2").innerHTML = `<b>${e1 - reel} de ${e1}</b> vereadores (${fmtP((e1 - reel) / e1)}) não estavam na Câmara eleita em 2020.`;
+    [[$("cam-b1"), $("cam-l1"), partesSaida(p)], [$("cam-b2"), $("cam-l2"), partesCamara(p)]].forEach(([b, l, partes]) => {
+      const [hb, hl] = barraRenov(partes); b.innerHTML = hb; l.innerHTML = hl;
+    });
+    $("cam-comp").innerHTML = `<b>Taxa de reeleição</b> (de quem tentou, quantos conseguiram): ${nome} ${txReel(p)}` +
+      (rg ? ` · região imediata de ${rnome} ${txReel(rg[k])}` : "") + ` · Minas Gerais ${txReel(g)}. ` +
+      `<b>Renovação</b>: ${nome} ${txRenov(p)}` + (rg ? ` · região ${txRenov(rg[k])}` : "") + ` · Minas Gerais ${txRenov(g)}.`;
+    $("cam-t24").textContent = `A Câmara eleita em 2024 (${e1})`;
+    $("cam-tb24").innerHTML = r.c24.map(([n, par, s, ult]) => `<tr><td>${escH(n)}</td><td>${escH(par)}</td>` +
+      `<td><span class="sit ${s}">${SIT24[s]}${s === "V" ? ` (eleito em ${ult})` : ""}</span></td></tr>`).join("");
+    $("cam-t20").textContent = `Os ${e0} eleitos de 2020, em 2024`;
+    $("cam-tb20").innerHTML = r.e20.map(([n, par, s]) => `<tr><td>${escH(n)}</td><td>${escH(par)}</td><td><span class="sit ${s}">${SIT20[s]}</span></td></tr>`).join("");
+    $("cam-serie-sub").textContent = `Cada linha compara a Câmara eleita naquele ano com a da eleição anterior. Abaixo dos números de ${nome}, ` +
+      (rg ? `a região imediata de ${rnome} e ` : "") + `Minas Gerais. "Voltaram" e "estreantes" só existem a partir de 2008 (veja o porquê no glossário).`;
+    const sm = (i, f) => `<small>${rg ? `região ${f(rg[i])} · ` : ""}MG ${f(RV.mg[i])}</small>`;
+    $("cam-stb").innerHTML = r.p.map((q, i) => {
+      const [t0, t1] = RV.anos_par[i];
+      const nd = `<span class="hint">não disponível</span>`;
+      return `<tr><td>${t1}<small>eleitos de ${t0}</small></td>` +
+        `<td class="n">${q[1]} de ${q[0]}${sm(i, x => x[0] ? fmtP(x[1] / x[0]) : "—")}</td>` +
+        `<td class="n">${txReel(q)}${sm(i, txReel)}</td>` +
+        `<td class="n">${txRenov(q)}${sm(i, txRenov)}</td>` +
+        `<td class="n">${q[5] == null ? nd : q[5]}</td><td class="n">${q[6] == null ? nd : q[6]}</td></tr>`;
+    }).reverse().join("");
+    $("cam-glos").innerHTML = [
+      ["Reeleito", `Vereador que estava na Câmara e se elegeu de novo na eleição seguinte. Em ${nome}, ${plural(reel, "vereador eleito em 2020 foi reeleito", "vereadores eleitos em 2020 foram reeleitos")} em 2024.`],
+      ["Taxa de reeleição", `De quem tentou se reeleger, quantos conseguiram: em ${nome}, ${reel} de ${tent} (${txReel(p)}) em 2024. É a conta usada na ciência política brasileira e pelo TSE. ` +
+        `Como aqui contamos só os eleitos no resultado oficial, o número pode ficar um pouco diferente do divulgado pelo TSE, que considera quem estava no cargo, inclusive suplentes que assumiram. ` +
+        `<br><i>Fonte: Santos (1997; 2002) apud Barreto (2008, p. 126). Santos chama de "conservação".</i>`],
+      ["Tentaram de novo", `Dos eleitos, quantos se candidataram a vereador outra vez na eleição seguinte. Quem foi candidato a prefeito ou vice aparece separado. <br><i>Fonte: Santos (1971; 2002) apud Barreto (2008, p. 125), que chama de "taxa de reapresentação".</i>`],
+      ["Renovação", `Parte da Câmara nova que não estava na Câmara eleita na eleição anterior: estreantes mais os que voltaram depois de um tempo, calculada sobre o total de cadeiras. Renovação, portanto, não quer dizer só gente nova. <br><i>Fonte: Santos (1971) apud Barreto (2008, p. 124 e 126): "mudança de pessoas na representação"; corresponde à "renovação bruta".</i>`],
+      ["Estreante", `Eleito vereador nesta cidade pela primeira vez, <b>considerando as eleições desde 2000</b>. Por que desde 2000? Para saber que é a mesma pessoa de uma eleição para outra, usamos o título de eleitor, e os arquivos do TSE de 1996 não trazem esse dado. ` +
+        `Por isso, quem foi vereador só antes de 2000 e voltou depois aparece aqui como estreante. Também não contamos quem exerceu o mandato só como suplente. <br><i>Fonte: Fleischer (1980) apud Barreto (2008, p. 125), que usa o termo "calouro".</i>`],
+      ["Voltou depois de um tempo", `Já foi vereador nesta cidade, ficou fora do mandato anterior e voltou. Só aparece a partir de 2008: para saber quem voltou em 2004, seria preciso saber quem foi eleito em 1996, e esse ano não tem o título de eleitor. ` +
+        `Conta só quem foi eleito titular antes; quem exerceu o mandato só como suplente não entra. ` +
+        `<br><i>Fonte: Fleischer (1980) apud Barreto (2008, p. 125), que usa o termo "novato". Atenção: no uso comum, "novato" é o estreante.</i>`],
+      ["Não concorreu (não se candidatou)", `Inclui quem desistiu, quem ficou impedido de concorrer e quem deixou o cargo antes do fim do mandato (morte, cassação ou renúncia).`],
+    ].map(([t, d]) => `<details><summary>${t}</summary><p>${d}</p></details>`).join("");
+    marcarRolagem();
+  }
+
+  function aba(nome) {
+    for (const t of ["sim", "edu", "mapa", "cam"]) {
+      $("tb-" + t).setAttribute("aria-selected", String(t === nome));
+      $("tab-" + t).hidden = t !== nome;
+    }
+    if (nome === "edu") {
+      if (norm($("emun").value) !== norm($("mun").value)) $("emun").value = $("mun").value;
+      eduMun = null;
+      calcEdu();
+    }
+    if (nome === "mapa") {
+      if (norm($("mmun").value) !== norm($("mun").value)) { $("mmun").value = $("mun").value; MP.chapa = null; MP.cand = null; }
+      calcMapa();
+    }
+    if (nome === "cam") {
+      if (norm($("cmun").value) !== norm($("mun").value)) $("cmun").value = $("mun").value;
+      calcCam();
+    }
+    marcarRolagem();
+    try { history.replaceState(null, "", { edu: "#entenda", mapa: "#mapa", cam: "#camara" }[nome] || location.pathname + location.search); } catch (e) { }
+  }
+  $("tb-sim").addEventListener("click", () => aba("sim"));
+  $("tb-edu").addEventListener("click", () => aba("edu"));
+  $("tb-mapa").addEventListener("click", () => aba("mapa"));
+  $("tb-cam").addEventListener("click", () => aba("cam"));
+  $("tab-edu").addEventListener("click", e => {
+    const a = e.target.closest("[data-aba]");
+    if (a) { e.preventDefault(); aba(a.dataset.aba); window.scrollTo(0, 0); }
+  });
+  $("cmun").addEventListener("input", () => {
+    calcCam();
+    if (munByName.get(norm($("cmun").value))) { $("mun").value = $("cmun").value; calc(); }
+  });
+  $("emun").addEventListener("input", () => {
+    calcEdu();
+    if (munByName.get(norm($("emun").value))) { $("mun").value = $("emun").value; calc(); }
+  });
+  $("echapa").addEventListener("change", calcEdu);
+
+  ["idade", "sexo", "esc", "ocup", "raca", "mun", "partido", "fed", "vt-chin", "vt-nin"].forEach(id => $(id).addEventListener("input", calc));
+  $("fed").addEventListener("change", calc);
+  $("f").addEventListener("submit", e => e.preventDefault());
+  calc();
+  if (location.hash === "#entenda") aba("edu");
+  if (location.hash === "#mapa") aba("mapa");
+  if (location.hash === "#camara") aba("cam");
+})();
+</script>
+
+</body>
+</html>

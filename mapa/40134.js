@@ -1,0 +1,1 @@
+(window.MAPA=window.MAPA||{})["40134"]={"cod":"40134","nome":"ÁGUA COMPRIDA","ano":2024,"cargo":"Vereador","locais":[["ESCOLA ESTADUAL JOSÉ ACÁCIO DA SILVA","CENTRO","RUA VINTE E OITO  , 140",-20.05921,-48.10993,2712,10,"tse"]],"validos":[2364],"nao_validos":[63],"partidos":{"REPUBLICANOS":[760],"PSD":[716],"PSDB":[574],"PRD":[314]},"fontes":{"tse":1}};

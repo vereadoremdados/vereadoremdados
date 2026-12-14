@@ -1,0 +1,1 @@
+(window.MAPA=window.MAPA||{})["53392"]={"cod":"53392","nome":"SERRANOS","ano":2024,"cargo":"Vereador","locais":[["ESCOLA ESTADUAL RIBEIRO PENA","CENTRO","RUA ALMIRANTE TAMANDARÉ, 2",-21.89053,-44.50621,2152,12,"tse"]],"validos":[1847],"nao_validos":[57],"partidos":{"REPUBLICANOS":[484],"PP":[419],"PSD":[338],"PT":[252],"MDB":[192],"PL":[162]},"fontes":{"tse":1}};

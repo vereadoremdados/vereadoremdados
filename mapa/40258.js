@@ -1,0 +1,1 @@
+(window.MAPA=window.MAPA||{})["40258"]={"cod":"40258","nome":"ALAGOA","ano":2024,"cargo":"Vereador","locais":[["ESCOLA ESTADUAL CEL. PORFIRIO MENDES PINTO","CENTRO","RUA GUMERCINDO FERREIRA PINTO, S/N",-22.16959,-44.64151,2688,9,"tse"]],"validos":[2416],"nao_validos":[65],"partidos":{"PSDB":[1291],"PV":[808],"PP":[315],"CIDADANIA":[2]},"fontes":{"tse":1}};

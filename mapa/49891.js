@@ -1,0 +1,1 @@
+(window.MAPA=window.MAPA||{})["49891"]={"cod":"49891","nome":"PEQUERI","ano":2024,"cargo":"Vereador","locais":[["ESCOLA MUNICIPAL WALDOMIRO DE MAGALHÃES PINTO","CENTRO","PRAÇA JOSÉ DE MAGALHÃES PINTO, S/N",-21.837,-43.12078,3496,12,"sede"]],"validos":[2791],"nao_validos":[93],"partidos":{"MDB":[1143],"PSD":[805],"PRD":[504],"PDT":[339]},"fontes":{"sede":1}};

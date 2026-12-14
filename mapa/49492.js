@@ -1,0 +1,1 @@
+(window.MAPA=window.MAPA||{})["49492"]={"cod":"49492","nome":"PASSABÉM","ano":2024,"cargo":"Vereador","locais":[["ESCOLA ESTADUAL LUIZA DOS SANTOS FERREIRA","CENTRO","RUA DAS PALMEIRAS, 46",-19.35206,-43.13933,1923,7,"tse"]],"validos":[1692],"nao_validos":[45],"partidos":{"MOBILIZA":[854],"PL":[631],"REPUBLICANOS":[113],"PP":[94]},"fontes":{"tse":1}};

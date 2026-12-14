@@ -1,0 +1,1 @@
+(window.MAPA=window.MAPA||{})["45977"]={"cod":"45977","nome":"IBITIÚRA DE MINAS","ano":2024,"cargo":"Vereador","locais":[["ESCOLA ESTADUAL CALIMÉRIA SILVEIRA","CENTRO","RUA ANTÔNIO PINTO DE CARVALHO, 375",-22.0648,-46.44167,3741,11,"tse"]],"validos":[3087],"nao_validos":[115],"partidos":{"PP":[1097],"SOLIDARIEDADE":[835],"UNIÃO":[609],"PSD":[357],"PL":[189]},"fontes":{"tse":1}};

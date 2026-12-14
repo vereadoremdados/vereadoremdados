@@ -1,0 +1,1 @@
+(window.MAPA=window.MAPA||{})["53155"]={"cod":"53155","nome":"SENADOR JOSÉ BENTO","ano":2024,"cargo":"Vereador","locais":[["ESCOLA MUNICIPAL MARIA DA COSTA FERREIRA","CENTRO","AVENIDA TIRADENTES, 230",-22.16452,-46.17945,2616,8,"tse"]],"validos":[2271],"nao_validos":[55],"partidos":{"UNIÃO":[822],"PSD":[645],"PRD":[616],"AVANTE":[188]},"fontes":{"tse":1}};
