@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vereador MG: o que os dados mostram</title>
+<title>Vereador em Dados · MG: eleição para vereador em Minas Gerais</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" type="image/png" sizes="32x32" href="icone-32.png">
+<link rel="apple-touch-icon" href="icone-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -31,7 +33,7 @@ body { background: var(--bg); color: var(--fg); font-family: var(--body); line-h
 header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 22px; }
 h1 { font-family: var(--display); font-weight: 800; font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
 .sub { color: var(--muted); margin: 4px 0 0; max-width: 62ch; }
-.eyebrow { font-size: .72rem; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); font-weight: 600; }
+.eyebrow { font-size: .76rem; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); font-weight: 600; }
 .aviso { margin: -6px 0 22px; padding: 12px 14px; border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line)); border-left: 4px solid var(--gold);
   border-radius: 8px; background: color-mix(in srgb, var(--gold) 9%, var(--surface)); font-size: .86rem; line-height: 1.5; max-width: 110ch; }
 .aviso b { color: var(--gold); }
@@ -67,7 +69,7 @@ h2 { font-family: var(--display); font-size: 1.15rem; font-weight: 700; margin: 
 .munname { font-family: var(--display); font-weight: 700; font-size: 1.25rem; margin: 2px 0 10px; }
 .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; margin-top: 14px; }
 .fact b { display: block; font-variant-numeric: tabular-nums; font-size: 1.05rem; }
-.fact span { font-size: .76rem; color: var(--muted); }
+.fact span { font-size: .8rem; color: var(--muted); }
 .cmp { margin-top: 12px; font-size: .92rem; }
 .vt-cond { margin: 14px 0 4px; padding: 12px 14px; border: 1px solid var(--line, #ddd); border-radius: 10px; font-size: .88rem; }
 .vt-cond p { margin: 0 0 6px; }
@@ -92,7 +94,7 @@ h2 { font-family: var(--display); font-size: 1.15rem; font-weight: 700; margin: 
 @media (max-width: 640px) { .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .summary div { border-left: 3px solid var(--line); padding-left: 10px; }
 .summary b { display: block; font-family: var(--display); font-size: 1.35rem; font-variant-numeric: tabular-nums; }
-.summary span { font-size: .76rem; color: var(--muted); }
+.summary span { font-size: .8rem; color: var(--muted); }
 canvas { width: 100%; height: 120px; display: block; }
 
 .tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
@@ -106,11 +108,11 @@ canvas { width: 100%; height: 120px; display: block; }
     radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.22), transparent) right / 12px 100% no-repeat scroll;
   background-color: var(--surface); }
 .swipe { margin: 0 0 4px; }
-/* selo do Netlify fica fixo no canto inferior: espaço extra no fim da página no celular */
+/* espaço extra no fim da página no celular (botão "Ver resultado" e barras do navegador) */
 @media (max-width: 860px) { .wrap { padding-bottom: 96px; } }
 table { width: 100%; border-collapse: collapse; font-size: .86rem; font-variant-numeric: tabular-nums; }
 th, td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
-th { position: sticky; top: 0; background: var(--surface); font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); cursor: pointer; user-select: none; }
+th { position: sticky; top: 0; background: var(--surface); font-size: .76rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); cursor: pointer; user-select: none; }
 td.n, th.n { text-align: right; }
 tbody tr { cursor: pointer; }
 tbody tr:hover { background: var(--accent-soft); }
@@ -142,12 +144,53 @@ details p, details li { max-width: 80ch; }
 .err { color: var(--bad); }
 @media (prefers-reduced-motion: no-preference) { .fill { transition: width .25s, left .25s; } }
 
-/* abas */
-.tabs { display: flex; gap: 6px; margin: 0 0 20px; border-bottom: 1px solid var(--line); }
-.tabs button { font: inherit; font-weight: 600; font-size: .95rem; padding: 10px 16px; border: 0; background: none; color: var(--muted);
-  border-bottom: 3px solid transparent; margin-bottom: -1px; cursor: pointer; }
-.tabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
-.tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* abas: caixas coloridas; 4 lado a lado no computador, 2 x 2 no celular */
+.tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 22px; }
+@media (max-width: 760px) { .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+.tabs button { font: inherit; display: flex; align-items: center; gap: 10px; text-align: left; padding: 12px 14px; cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface)); color: var(--fg); min-height: 64px; }
+.tabs button:hover { background: var(--accent-soft); border-color: var(--accent); }
+.tabs button b { display: block; font-family: var(--display); font-size: .98rem; line-height: 1.2; }
+.tabs button small { display: block; font-size: .78rem; color: var(--muted); line-height: 1.3; margin-top: 2px; }
+.tabs .ti { font-size: 1.35rem; line-height: 1; flex: none; }
+.tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 35%, transparent); }
+.tabs button[aria-selected="true"] small { color: color-mix(in srgb, #fff 85%, transparent); }
+:root[data-theme="dark"] .tabs button[aria-selected="true"], :root[data-theme="dark"] .tabs button[aria-selected="true"] small { color: #0b1512; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tabs button[aria-selected="true"],
+  :root:not([data-theme="light"]) .tabs button[aria-selected="true"] small { color: #0b1512; } }
+.tabs button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+@media (max-width: 420px) { .tabs button { padding: 10px; gap: 8px; } .tabs button small { font-size: .74rem; } .tabs .ti { font-size: 1.15rem; } }
+/* marca e botão Como usar */
+.marca { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 1.05rem; color: var(--accent); letter-spacing: .01em; margin-bottom: 8px; }
+/* logo da organização: fundo branco arredondado para aparecer também no modo escuro */
+.marca-logo { width: 40px; height: 40px; border-radius: 10px; background: #fff; border: 1px solid var(--line); flex: none; }
+.marca-uf { font-size: .7rem; padding: 1px 6px; border-radius: 4px; background: var(--accent); color: var(--surface); vertical-align: 2px; margin-left: 2px; }
+.btn-tour { font: inherit; font-weight: 600; font-size: .9rem; padding: 9px 14px; border-radius: 99px; cursor: pointer;
+  border: 1px solid var(--accent); background: var(--surface); color: var(--accent); white-space: nowrap; }
+.btn-tour:hover { background: var(--accent-soft); }
+.btn-tour .q { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: var(--surface); font-size: .8rem; font-weight: 800; margin-right: 4px; }
+/* rodapé */
+.rodape { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .82rem; color: var(--muted); display: grid; gap: 8px; }
+.rodape p { margin: 0; max-width: 110ch; }
+.gh { display: inline-flex; align-items: center; gap: 7px; color: var(--fg); font-weight: 600; text-decoration: none; }
+.gh:hover { color: var(--accent); text-decoration: underline; }
+.gh img { width: 22px; height: 22px; border-radius: 5px; background: #fff; }
+/* tour guiado */
+.tour-fundo { position: fixed; inset: 0; z-index: 9998; }
+.tour-luz { position: absolute; border-radius: 10px; box-shadow: 0 0 0 9999px rgba(10, 20, 17, .62); outline: 3px solid var(--gold); transition: all .25s; pointer-events: none; }
+.tour-balao { position: absolute; z-index: 9999; width: min(340px, calc(100vw - 24px)); background: var(--surface); color: var(--fg);
+  border-radius: 12px; padding: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.3); font-size: .92rem; }
+.tour-balao h3 { font-family: var(--display); font-size: 1.05rem; margin: 0 0 6px; }
+.tour-balao p { margin: 0 0 12px; }
+.tour-nav { display: flex; align-items: center; gap: 8px; }
+.tour-nav .cont { font-size: .78rem; color: var(--muted); margin-right: auto; }
+.tour-nav button { font: inherit; font-size: .86rem; font-weight: 600; padding: 7px 12px; border-radius: 8px; cursor: pointer; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+.tour-nav button.pri { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.tour-convite { position: fixed; z-index: 9997; left: 50%; bottom: 16px; transform: translateX(-50%); width: min(420px, calc(100vw - 24px));
+  background: var(--surface); border: 1px solid var(--accent); border-radius: 12px; padding: 14px 16px; box-shadow: 0 8px 24px rgba(0,0,0,.2); font-size: .9rem; }
+.tour-convite p { margin: 0 0 10px; }
+@media (prefers-reduced-motion: reduce) { .tour-luz { transition: none; } }
 
 /* Entenda a eleição */
 .edu-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: end; }
@@ -177,7 +220,16 @@ details p, details li { max-width: 80ch; }
 .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
 .mitos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 760px) { .mitos { grid-template-columns: minmax(0, 1fr); } }
-.mito { border: 1px solid var(--line); border-radius: 8px; padding: 14px; background: var(--bg); }
+.mitos { align-items: start; }
+.mito { border: 1px solid var(--line); border-radius: 8px; padding: 14px; background: var(--bg); color: var(--fg); font-size: .9rem; }
+.mito summary { list-style: none; cursor: pointer; }
+.mito summary::-webkit-details-marker { display: none; }
+.mito .mito-abre { display: inline-block; font-size: .84rem; font-weight: 600; color: var(--accent); }
+.mito .mito-abre::after { content: " ▾"; }
+.mito[open] .mito-abre::after { content: " ▴"; }
+.mito[open] .mito-abre { margin-bottom: 8px; }
+.mito .mito-r { font-size: .9rem; overflow-x: auto; }
+.mito .mito-r table.serie th, .mito .mito-r table.serie td { padding: 3px 4px; }
 .mito .m { font-weight: 700; margin: 4px 0 8px; }
 .mito .m::before { content: "“"; } .mito .m::after { content: "”"; }
 .mito p { margin: 0 0 6px; font-size: .9rem; }
@@ -188,7 +240,7 @@ details p, details li { max-width: 80ch; }
 .mito table.serie th { color: var(--muted); font-weight: 600; white-space: normal; text-transform: none; letter-spacing: 0; vertical-align: bottom; }
 .mito table.serie tr.min td { font-weight: 700; }
 .mito .nota { color: var(--muted); font-size: .8rem; }
-.tag { display: inline-block; font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
+.tag { display: inline-block; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
 .tag.mito-t { background: color-mix(in srgb, var(--bad) 15%, transparent); color: var(--bad); }
 .tag.meia { background: color-mix(in srgb, var(--gold) 18%, transparent); color: var(--gold); }
 .tag.dado-t { background: var(--accent-soft); color: var(--accent); }
@@ -200,6 +252,8 @@ details p, details li { max-width: 80ch; }
 .rleg span { display: inline-flex; align-items: center; gap: 5px; }
 .rleg i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
 .c-R { background: var(--accent); } .c-V { background: var(--gold); } .c-E { background: color-mix(in srgb, var(--accent) 35%, var(--surface)); }
+:root[data-theme="dark"] .c-E { background: color-mix(in srgb, var(--accent) 45%, #fff); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .c-E { background: color-mix(in srgb, var(--accent) 45%, #fff); } }
 .c-P { background: var(--bad); } .c-X { background: var(--gold); } .c-N { background: color-mix(in srgb, var(--muted) 45%, var(--surface)); }
 .cam-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 @media (max-width: 760px) { .cam-grid { grid-template-columns: minmax(0, 1fr); } }
@@ -212,6 +266,16 @@ details p, details li { max-width: 80ch; }
 .sit.P { background: color-mix(in srgb, var(--bad) 14%, transparent); color: var(--bad); }
 .sit.N { background: color-mix(in srgb, var(--muted) 18%, transparent); color: var(--muted); }
 #cam-serie td small { display: block; color: var(--muted); font-size: .74rem; }
+.cam-box { max-height: 460px; }
+.sit-m { display: none; }
+/* celular: a situação vai para baixo do nome, sem precisar deslizar a tabela */
+@media (max-width: 640px) {
+  .cam-box { max-height: none; }
+  .cam-t th:nth-child(3), .cam-t td:nth-child(3) { display: none; }
+  .cam-t td:first-child { white-space: normal; }
+  .cam-t th, .cam-t td { padding: 7px 8px; }
+  .sit-m { display: table; margin-top: 4px; }
+}
 .perguntas { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; }
 .perguntas li { max-width: 85ch; }
 .perguntas .dado { display: block; font-size: .84rem; color: var(--muted); margin-top: 2px; }
@@ -287,8 +351,6 @@ td.zero { color: var(--muted); }
 }
 
 /* Mapa dos votos */
-.tabs { overflow-x: auto; }
-.tabs button { white-space: nowrap; }
 .mp-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: end; }
 .mp-top .mp-cand { grid-column: 1 / -1; }
 @media (max-width: 640px) { .mp-top { grid-template-columns: 1fr; } }
@@ -301,6 +363,10 @@ td.zero { color: var(--muted); }
 @media (max-width: 960px) { .mp-grid { grid-template-columns: minmax(0, 1fr); } }
 #mp-mapa { height: 560px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); }
 @media (max-width: 640px) { #mp-mapa { height: 420px; } }
+#mp-mapa { position: relative; }
+.mp-dedos { position: absolute; inset: 0; z-index: 1000; display: grid; place-items: center; background: rgba(10, 20, 17, .55); color: #fff;
+  font-weight: 600; font-size: 1rem; text-align: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity .2s; border-radius: 8px; }
+.mp-dedos.on { opacity: 1; }
 #mp-mapa canvas { width: auto; height: auto; }   /* anula a regra global de canvas dos gráficos */
 #mp-mapa .mp-msg { display: grid; place-items: center; height: 100%; padding: 20px; text-align: center; color: var(--muted); font-size: .9rem; }
 .mp-base { filter: grayscale(1) contrast(.9) brightness(1.04); }
@@ -311,7 +377,7 @@ td.zero { color: var(--muted); }
 .mp-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 6px; }
 .mp-kpis div { border-left: 3px solid var(--accent); padding-left: 10px; }
 .mp-kpis b { display: block; font-family: var(--display); font-size: 1.35rem; font-variant-numeric: tabular-nums; }
-.mp-kpis span { font-size: .76rem; color: var(--muted); }
+.mp-kpis span { font-size: .8rem; color: var(--muted); }
 #mp-tb td { white-space: normal; }
 #mp-tb td small { display: block; color: var(--muted); font-size: .74rem; }
 .mp-tt b { display: block; }
@@ -324,10 +390,11 @@ td.zero { color: var(--muted); }
 <div class="wrap">
   <header>
     <div>
-      <div class="eyebrow">Câmaras municipais · Minas Gerais · dados do TSE</div>
+      <div class="marca"><img class="marca-logo" src="logo.png" alt="" width="40" height="40"><span><span class="marca-v">Vereador</span> em Dados <span class="marca-uf">MG</span></span></div>
       <h1>Eleição para vereador em MG: o que os dados mostram</h1>
       <p class="sub">Escolha o município, o partido e o seu perfil para ver o que aconteceu ali com candidaturas parecidas nas eleições de 2016, 2020 e 2024 e simular quantos votos seriam necessários em 2028. Os números descrevem eleições passadas; não são previsão nem chance de eleição.</p>
     </div>
+    <button type="button" class="btn-tour" id="btn-tour"><span class="q" aria-hidden="true">?</span> Como usar</button>
   </header>
 
   <aside class="aviso" role="note">
@@ -335,10 +402,10 @@ td.zero { color: var(--muted); }
   </aside>
 
   <nav class="tabs" role="tablist" aria-label="Seções do app">
-    <button type="button" role="tab" id="tb-sim" aria-controls="tab-sim" aria-selected="true">Perfil e votos</button>
-    <button type="button" role="tab" id="tb-edu" aria-controls="tab-edu" aria-selected="false">Entenda a eleição</button>
-    <button type="button" role="tab" id="tb-mapa" aria-controls="tab-mapa" aria-selected="false">Mapa dos votos</button>
-    <button type="button" role="tab" id="tb-cam" aria-controls="tab-cam" aria-selected="false">Quem volta à Câmara</button>
+    <button type="button" role="tab" id="tb-sim" aria-controls="tab-sim" aria-selected="true"><span class="ti" aria-hidden="true">👤</span><span><b>Perfil e votos</b><small>quem se elegeu e quantos votos</small></span></button>
+    <button type="button" role="tab" id="tb-edu" aria-controls="tab-edu" aria-selected="false"><span class="ti" aria-hidden="true">📘</span><span><b>Entenda a eleição</b><small>regras, contas e mitos</small></span></button>
+    <button type="button" role="tab" id="tb-mapa" aria-controls="tab-mapa" aria-selected="false"><span class="ti" aria-hidden="true">📍</span><span><b>Mapa dos votos</b><small>onde cada um teve votos</small></span></button>
+    <button type="button" role="tab" id="tb-cam" aria-controls="tab-cam" aria-selected="false"><span class="ti" aria-hidden="true">🏛️</span><span><b>Quem volta à Câmara</b><small>reeleitos e estreantes</small></span></button>
   </nav>
 
   <div id="tab-sim" role="tabpanel" aria-labelledby="tb-sim">
@@ -669,14 +736,14 @@ td.zero { color: var(--muted); }
         <div class="cam-grid">
           <div>
             <h3 id="cam-t24">A Câmara eleita em 2024</h3>
-            <div class="tablebox" style="max-height:460px">
-              <table><thead><tr><th>Vereador (nome de urna)</th><th>Partido</th><th>Situação</th></tr></thead><tbody id="cam-tb24"></tbody></table>
+            <div class="tablebox cam-box">
+              <table class="cam-t"><thead><tr><th>Vereador (nome de urna)</th><th>Partido</th><th>Situação</th></tr></thead><tbody id="cam-tb24"></tbody></table>
             </div>
           </div>
           <div>
             <h3 id="cam-t20">Os eleitos de 2020, em 2024</h3>
-            <div class="tablebox" style="max-height:460px">
-              <table><thead><tr><th>Vereador (nome de urna)</th><th>Partido em 2020</th><th>Em 2024</th></tr></thead><tbody id="cam-tb20"></tbody></table>
+            <div class="tablebox cam-box">
+              <table class="cam-t"><thead><tr><th>Vereador (nome de urna)</th><th>Partido em 2020</th><th>Em 2024</th></tr></thead><tbody id="cam-tb20"></tbody></table>
             </div>
           </div>
         </div>
@@ -701,6 +768,12 @@ td.zero { color: var(--muted); }
       </section>
     </div>
   </div>
+
+  <footer class="rodape">
+    <p><b>Vereador em Dados · MG</b>: projeto acadêmico gratuito e sem fins lucrativos, desenvolvido pela metodologia Design Science Research. Dados públicos do Tribunal Superior Eleitoral (TSE) e do IBGE.</p>
+    <p><a class="gh" href="https://github.com/vereadoremdados/vereadoremdados" target="_blank" rel="noopener"><img src="logo.png" alt="" width="22" height="22">Código e dados abertos (github.com/vereadoremdados)</a></p>
+    <p><b>Privacidade:</b> o app não coleta nem guarda dados de quem usa. Ele só lembra, no próprio aparelho, se você já viu o tour de uso; essa informação não é enviada a lugar nenhum. As letras vêm do Google Fonts e o mapa usa a biblioteca Leaflet (servida pelo unpkg) e o fundo do OpenStreetMap; esses serviços recebem o endereço de acesso, como em qualquer site.</p>
+  </footer>
 </div>
 
 <script src="perfil.js" charset="utf-8"></script>
@@ -1333,7 +1406,9 @@ td.zero { color: var(--muted); }
         `<p><a href="#camara" data-aba="cam">Ver os nomes e como foi desde 2000 →</a></p>`,
       ])]);
     }
-    $("e-mitos").innerHTML = mitos.map(([cl, t, frase, html]) => `<div class="mito"><span class="tag ${cl}">${t}</span><p class="m">${frase}</p>${html}</div>`).join("");
+    // cada mito começa fechado (só a frase e a etiqueta); a explicação abre com um toque
+    $("e-mitos").innerHTML = mitos.map(([cl, t, frase, html]) => `<details class="mito"><summary><span class="tag ${cl}">${t}</span><p class="m">${frase}</p>` +
+      `<span class="mito-abre">Ver a explicação</span></summary><div class="mito-r">${html}</div></details>`).join("");
 
     // perguntas ao partido
     $("e-perg-sub").textContent = cs ? `Ao lado de cada pergunta, o que os dados de 2024 mostram para ${cs[0]} em ${nome}.`
@@ -1491,7 +1566,17 @@ td.zero { color: var(--muted); }
     if (!ok) { box.innerHTML = `<div class="mp-msg">O mapa precisa de conexão com a internet. A tabela ao lado mostra os mesmos dados.</div>`; return; }
     if (!MP.mapa) {
       box.innerHTML = "";
-      MP.mapa = L.map(box, { scrollWheelZoom: false });
+      // tela de toque: um dedo rola a página; o mapa se move com dois dedos (o pinça já faz isso)
+      const toque = window.matchMedia("(pointer: coarse)").matches;
+      MP.mapa = L.map(box, { scrollWheelZoom: false, dragging: !toque, tap: false });
+      if (toque) {
+        const av = document.createElement("div"); av.className = "mp-dedos"; av.textContent = "Use dois dedos para mover o mapa";
+        box.appendChild(av); let tmr;
+        box.addEventListener("touchmove", e => {
+          if (e.touches.length === 1) { av.classList.add("on"); clearTimeout(tmr); tmr = setTimeout(() => av.classList.remove("on"), 1300); }
+          else av.classList.remove("on");
+        }, { passive: true });
+      }
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, className: "mp-base",
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(MP.mapa);
       MP.pontos = L.layerGroup().addTo(MP.mapa);
@@ -1585,10 +1670,15 @@ td.zero { color: var(--muted); }
       (rg ? ` · região imediata de ${rnome} ${txReel(rg[k])}` : "") + ` · Minas Gerais ${txReel(g)}. ` +
       `<b>Renovação</b>: ${nome} ${txRenov(p)}` + (rg ? ` · região ${txRenov(rg[k])}` : "") + ` · Minas Gerais ${txRenov(g)}.`;
     $("cam-t24").textContent = `A Câmara eleita em 2024 (${e1})`;
-    $("cam-tb24").innerHTML = r.c24.map(([n, par, s, ult]) => `<tr><td>${escH(n)}</td><td>${escH(par)}</td>` +
-      `<td><span class="sit ${s}">${SIT24[s]}${s === "V" ? ` (eleito em ${ult})` : ""}</span></td></tr>`).join("");
+    $("cam-tb24").innerHTML = r.c24.map(([n, par, s, ult]) => {
+      const sit = `<span class="sit ${s}">${SIT24[s]}${s === "V" ? ` (eleito em ${ult})` : ""}</span>`;
+      return `<tr><td>${escH(n)}${sit.replace('class="sit ', 'class="sit sit-m ')}</td><td>${escH(par)}</td><td>${sit}</td></tr>`;
+    }).join("");
     $("cam-t20").textContent = `Os ${e0} eleitos de 2020, em 2024`;
-    $("cam-tb20").innerHTML = r.e20.map(([n, par, s]) => `<tr><td>${escH(n)}</td><td>${escH(par)}</td><td><span class="sit ${s}">${SIT20[s]}</span></td></tr>`).join("");
+    $("cam-tb20").innerHTML = r.e20.map(([n, par, s]) => {
+      const sit = `<span class="sit ${s}">${SIT20[s]}</span>`;
+      return `<tr><td>${escH(n)}${sit.replace('class="sit ', 'class="sit sit-m ')}</td><td>${escH(par)}</td><td>${sit}</td></tr>`;
+    }).join("");
     $("cam-serie-sub").textContent = `Cada linha compara a Câmara eleita naquele ano com a da eleição anterior. Abaixo dos números de ${nome}, ` +
       (rg ? `a região imediata de ${rnome} e ` : "") + `Minas Gerais. "Voltaram" e "estreantes" só existem a partir de 2008 (veja o porquê no glossário).`;
     const sm = (i, f) => `<small>${rg ? `região ${f(rg[i])} · ` : ""}MG ${f(RV.mg[i])}</small>`;
@@ -1664,6 +1754,100 @@ td.zero { color: var(--muted); }
   if (location.hash === "#entenda") aba("edu");
   if (location.hash === "#mapa") aba("mapa");
   if (location.hash === "#camara") aba("cam");
+
+  // ---- Tour guiado (feito à mão, sem biblioteca externa). Só guarda no próprio aparelho se o tour já foi visto. ----
+  const PASSOS = [
+    ["#mun", "Escolha a cidade", "Comece digitando o nome do município. Tudo o que o app mostra muda conforme a cidade escolhida."],
+    ["#f", "Partido e perfil", "Escolha o partido e, se quiser, idade, sexo, escolaridade, ocupação e cor/raça. O perfil é opcional: serve para comparar com candidaturas parecidas."],
+    ["#res", "O que aconteceu com perfis parecidos", "Mostra quantas candidaturas com cada característica se elegeram ali em 2016, 2020 e 2024, ao lado da região e de Minas Gerais."],
+    ["#vt-title", "Quantos votos são necessários", "Uma referência de quantos votos seriam necessários em 2028, calculada a partir das eleições passadas. É uma conta, não uma previsão."],
+    ["#tb-edu", "Entenda a eleição", "Explica, com os números da sua cidade, o quociente eleitoral, as sobras e alguns mitos comuns sobre a eleição de vereador."],
+    ["#tb-mapa", "Mapa dos votos", "Mostra em quais locais de votação cada partido ou candidato teve votos em 2024."],
+    ["#tb-cam", "Quem volta à Câmara", "Quem foi reeleito, quem voltou depois de um tempo e quem é estreante, com os nomes e a comparação com Minas Gerais."],
+    [".aviso", "Informação, não previsão", "Os números descrevem eleições passadas. Eles não dizem a chance de ninguém se eleger."],
+    ["#btn-tour", "Quando quiser, reveja", "Toque em “Como usar” para ver este tour de novo."],
+  ];
+  const TOUR_CHAVE = "vd_tour_visto";
+  const marcarVisto = () => { try { localStorage.setItem(TOUR_CHAVE, "1"); } catch (e) { } };
+  let tourEl = null, tourI = 0, tourVolta = null;
+  function alvoTour(sel) {
+    let el = document.querySelector(sel);
+    if (!el) return null;
+    if (sel === "#mun") el = el.closest("label") || el;
+    if (sel === "#vt-title") el = el.closest("section") || el;
+    return el;
+  }
+  function posicionarTour() {
+    if (!tourEl) return;
+    const el = alvoTour(PASSOS[tourI][0]); if (!el) return;
+    const r = el.getBoundingClientRect(), m = 6, vh = innerHeight, vw = document.documentElement.clientWidth;
+    const top = Math.max(r.top, 4), bottom = Math.min(r.bottom, vh - 4);
+    Object.assign(tourEl.luz.style, { left: (r.left - m) + "px", top: (top - m) + "px", width: (r.width + 2 * m) + "px", height: (Math.max(bottom - top, 20) + 2 * m) + "px" });
+    const b = tourEl.balao, bh = b.offsetHeight, bw = b.offsetWidth;
+    let y = bottom + m + 12;
+    if (y + bh > vh - 8) y = top - m - 12 - bh;
+    if (y < 8) y = Math.max(8, vh - bh - 12);
+    const x = Math.min(Math.max(12, r.left), vw - bw - 12);
+    Object.assign(b.style, { left: x + "px", top: y + "px" });
+  }
+  function mostrarPasso(i) {
+    tourI = i;
+    const [sel, tit, txt] = PASSOS[i], ult = i === PASSOS.length - 1;
+    tourEl.balao.innerHTML = `<h3 id="tour-tit">${tit}</h3><p>${txt}</p><div class="tour-nav"><span class="cont">${i + 1} de ${PASSOS.length}</span>` +
+      `<button type="button" data-t="sair">Sair</button>${i ? `<button type="button" data-t="volta">Voltar</button>` : ""}` +
+      `<button type="button" class="pri" data-t="vai">${ult ? "Concluir" : "Próximo"}</button></div>`;
+    const el = alvoTour(sel);
+    if (el) {
+      const r = el.getBoundingClientRect();
+      if (r.top < 70 || r.bottom > innerHeight - 200) window.scrollTo(0, Math.max(0, scrollY + r.top - Math.min(140, innerHeight * .2)));
+    }
+    requestAnimationFrame(() => { posicionarTour(); tourEl.balao.querySelector(".pri").focus({ preventScroll: true }); });
+  }
+  function fecharTour() {
+    if (!tourEl) return;
+    tourEl.fundo.remove(); tourEl = null; marcarVisto();
+    removeEventListener("resize", posicionarTour); removeEventListener("scroll", posicionarTour);
+    document.removeEventListener("keydown", teclaTour);
+    if (tourVolta) tourVolta.focus();
+  }
+  function teclaTour(e) {
+    if (e.key === "Escape") fecharTour();
+    else if (e.key === "ArrowRight") tourEl && (tourI < PASSOS.length - 1 ? mostrarPasso(tourI + 1) : fecharTour());
+    else if (e.key === "ArrowLeft" && tourI > 0) mostrarPasso(tourI - 1);
+  }
+  function abrirTour() {
+    const cv = document.querySelector(".tour-convite"); if (cv) cv.remove();
+    if (tourEl) return;
+    tourVolta = document.activeElement;
+    aba("sim");
+    const fundo = document.createElement("div"); fundo.className = "tour-fundo";
+    const luz = document.createElement("div"); luz.className = "tour-luz";
+    const balao = document.createElement("div"); balao.className = "tour-balao";
+    balao.setAttribute("role", "dialog"); balao.setAttribute("aria-modal", "true"); balao.setAttribute("aria-labelledby", "tour-tit");
+    fundo.append(luz, balao); document.body.appendChild(fundo);
+    tourEl = { fundo, luz, balao };
+    balao.addEventListener("click", e => {
+      const t = e.target.closest("[data-t]"); if (!t) return;
+      if (t.dataset.t === "sair") fecharTour();
+      else if (t.dataset.t === "volta") mostrarPasso(tourI - 1);
+      else if (tourI < PASSOS.length - 1) mostrarPasso(tourI + 1); else fecharTour();
+    });
+    addEventListener("resize", posicionarTour); addEventListener("scroll", posicionarTour, { passive: true });
+    document.addEventListener("keydown", teclaTour);
+    mostrarPasso(0);
+  }
+  $("btn-tour").addEventListener("click", abrirTour);
+  let jaViu = false; try { jaViu = localStorage.getItem(TOUR_CHAVE) === "1"; } catch (e) { jaViu = true; }
+  if (!jaViu) {
+    const cv = document.createElement("div"); cv.className = "tour-convite"; cv.setAttribute("role", "dialog"); cv.setAttribute("aria-label", "Convite para o tour");
+    cv.innerHTML = `<p><b>Primeira vez aqui?</b> Veja em 1 minuto como usar o app.</p><div class="tour-nav"><span class="cont"></span>` +
+      `<button type="button" data-c="nao">Agora não</button><button type="button" class="pri" data-c="sim">Começar o tour</button></div>`;
+    cv.addEventListener("click", e => {
+      const b = e.target.closest("[data-c]"); if (!b) return;
+      if (b.dataset.c === "sim") abrirTour(); else { cv.remove(); marcarVisto(); }
+    });
+    document.body.appendChild(cv);
+  }
 })();
 </script>
 
