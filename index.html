@@ -179,11 +179,12 @@ details p, details li { max-width: 80ch; }
 /* tour guiado */
 .tour-fundo { position: fixed; inset: 0; z-index: 9998; }
 .tour-luz { position: absolute; border-radius: 10px; box-shadow: 0 0 0 9999px rgba(10, 20, 17, .62); outline: 3px solid var(--gold); transition: all .25s; pointer-events: none; }
-.tour-balao { position: absolute; z-index: 9999; width: min(340px, calc(100vw - 24px)); background: var(--surface); color: var(--fg);
+.tour-balao, .tour-convite { box-sizing: border-box; }
+.tour-balao { position: absolute; z-index: 9999; width: min(340px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow-y: auto; background: var(--surface); color: var(--fg);
   border-radius: 12px; padding: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.3); font-size: .92rem; }
 .tour-balao h3 { font-family: var(--display); font-size: 1.05rem; margin: 0 0 6px; }
 .tour-balao p { margin: 0 0 12px; }
-.tour-nav { display: flex; align-items: center; gap: 8px; }
+.tour-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
 .tour-nav .cont { font-size: .78rem; color: var(--muted); margin-right: auto; }
 .tour-nav button { font: inherit; font-size: .86rem; font-weight: 600; padding: 7px 12px; border-radius: 8px; cursor: pointer; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
 .tour-nav button.pri { background: var(--accent); border-color: var(--accent); color: var(--surface); }
@@ -1787,7 +1788,7 @@ td.zero { color: var(--muted); }
     let y = bottom + m + 12;
     if (y + bh > vh - 8) y = top - m - 12 - bh;
     if (y < 8) y = Math.max(8, vh - bh - 12);
-    const x = Math.min(Math.max(12, r.left), vw - bw - 12);
+    const x = Math.max(8, Math.min(r.left, vw - bw - 12));
     Object.assign(b.style, { left: x + "px", top: y + "px" });
   }
   function mostrarPasso(i) {
