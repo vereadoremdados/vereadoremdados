@@ -1274,6 +1274,7 @@ td.zero { color: var(--muted); }
     // passo a passo
     $("e-conta-t").textContent = `A conta, passo a passo, em ${nome} (2024)`;
     $("e-p1").innerHTML = `Em 2024, ${fmtN(d.comp)} eleitores foram votar em ${nome}. Os votos em branco (${fmtN(d.br)}) e os nulos (${fmtN(d.nul)}) não entram na conta. ` +
+      (d.anu ? `Também ${d.anu === 1 ? "ficou" : "ficaram"} de fora ${plural(d.anu, "voto anulado", "votos anulados")} pela Justiça Eleitoral, como ${d.anu === 1 ? "o dado" : "os dados"} a candidatos barrados. ` : "") +
       `Sobram os <b>votos válidos</b>: <span class="conta">${fmtN(d.val)}</span>. Eles incluem os votos dados a candidatos e os ${fmtN(d.leg)} votos dados só ao número do partido (voto de legenda).`;
     $("e-p2").innerHTML = `Os votos válidos são divididos pelo número de cadeiras da Câmara: <span class="conta">${fmtN(d.val)} ÷ ${d.cad} = ${fmtD(d.val / d.cad, 1)}</span>, ` +
       `que vira <b>${fmtN(QE)}</b> (fração até 0,5 é desprezada; acima disso, arredonda para cima). Esse é o <b>quociente eleitoral</b>: em ${nome}, cada cadeira custou cerca de ${fmtN(QE)} votos <b>somados por todo o partido</b>.`;
